@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas Extermínio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+op: {
+dark: '#050505',
+panel: '#121212',
+panelLight: '#1a1a1a',
+border: '#2a2a2a',
+borderLight: '#3a3a3a',
+text: '#d1d5db',
+textMuted: '#9ca3af',
+accent: '#ef4444',
+blood: '#991b1b',
+bloodLight: '#dc2626',
+death: '#3f3f46',
+deathLight: '#52525b',
+energy: '#6b21a8',
+energyLight: '#9333ea',
+knowledge: '#b8860b',
+knowledgeLight: '#daa520',
+fear: '#1e3a8a',
+fearLight: '#3b82f6',
+clausura: '#065f46',
+clausuraLight: '#10b981',
+effort: '#d97706',
+sanity: '#2563eb',
+determination: '#0891b2',
+possession: '#7c3aed',
+bloodPoint: '#7f1d1d'
+}
+},
+fontFamily: {
+sans: ['Roboto', 'sans-serif'],
+serif: ['Cinzel', 'serif'],
+mono: ['Share Tech Mono', 'monospace'],
+},
+animation: {
+'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+'float': 'float 3s ease-in-out infinite',
+'shimmer': 'shimmer 2s linear infinite',
+'fade-in': 'fadeIn 0.4s ease-out forwards',
+'slide-up': 'slideUp 0.4s ease-out forwards',
+'slide-down': 'slideDown 0.3s ease-out forwards',
+'scale-in': 'scaleIn 0.3s ease-out forwards',
+}
+}
+}
+}
+</script>
+<style>
+@keyframes float {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-5px); }
+}
+@keyframes shimmer {
+0% { background-position: -1000px 0; }
+100% { background-position: 1000px 0; }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+from { opacity: 0; transform: scale(0.95); }
+to { opacity: 1; transform: scale(1); }
+}
+body {
+background-color: #050505;
+color: #d1d5db;
+background-image:
+radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0a0a0a 40%, #050505 100%),
+url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a1a1a' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+background-attachment: fixed;
+background-size: cover, 60px 60px;
+}
+.dead-mode body, .dead-mode .character-image, .dead-mode .character-banner {
+filter: grayscale(100%);
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0a; border-left: 1px solid #1a1a1a; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #333, #222); border-radius: 4px; border: 1px solid #1a1a1a; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #444, #333); }
+.hex-wrapper {
+position: relative;
+width: 200px;
+height: 220px;
+margin: 0 auto;
+}
+.hex-center {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 80px; height: 80px;
+background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+border: 2px solid #444;
+clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+display: flex; align-items: center; justify-content: center;
+z-index: 20;
+flex-direction: column;
+}
+.hex-stat {
+position: absolute;
+width: 65px; height: 65px;
+background: linear-gradient(135deg, #222, #1a1a1a);
+border: 2px solid #333;
+clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+cursor: pointer;
+z-index: 10;
+}
+.hex-stat:hover {
+background: linear-gradient(135deg, #2a2a2a, #222);
+border-color: #666;
+}
+.hex-stat .val { font-size: 1.4rem; font-weight: 700; font-family: 'Share Tech Mono', monospace; color: #fff; }
+.hex-stat .label { font-size: 0.65rem; font-weight: bold; color: #888; letter-spacing: 1px; }
+.pos-top { top: 0; left: 50%; transform: translateX(-50%); }
+.pos-top-right { top: 25%; right: 0; }
+.pos-bot-right { bottom: 25%; right: 0; }
+.pos-bot-left { bottom: 25%; left: 0; }
+.pos-top-left { top: 25%; left: 0; }
+.progress-container {
+position: relative;
+height: 36px;
+background: linear-gradient(180deg, #111, #0a0a0a);
+border: 1px solid #333;
+border-radius: 6px;
+overflow: hidden;
+margin-bottom: 6px;
+box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+cursor: pointer;
+}
+.progress-fill {
+height: 100%;
+transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+position: absolute;
+top: 0;
+left: 0;
+opacity: 0.9;
+}
+.progress-text {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.9rem;
+font-weight: bold;
+color: #fff;
+text-shadow: 0 1px 3px #000;
+z-index: 10;
+pointer-events: none;
+letter-spacing: 1px;
+}
+.progress-settings {
+position: absolute;
+right: 8px;
+top: 50%;
+transform: translateY(-50%);
+z-index: 20;
+cursor: pointer;
+color: rgba(255,255,255,0.5);
+font-size: 1rem;
+padding: 6px 8px;
+background: rgba(0,0,0,0.6);
+border-radius: 4px;
+transition: all 0.2s ease;
+border: 1px solid rgba(255,255,255,0.1);
+}
+.progress-settings:hover {
+color: #fff;
+background: rgba(255,255,255,0.15);
+transform: translateY(-50%) scale(1.1);
+}
+.accordion-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+opacity: 0;
+}
+.accordion-open .accordion-content {
+max-height: 1000px;
+opacity: 1;
+}
+.accordion-icon { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.accordion-open .accordion-icon { transform: rotate(180deg); }
+.tab-btn {
+position: relative;
+transition: all 0.3s ease;
+}
+.tab-btn.active {
+border-bottom-color: currentColor;
+color: #fff;
+}
+.tab-btn.active::after {
+content: '';
+position: absolute;
+bottom: -1px;
+left: 0;
+width: 100%;
+height: 2px;
+background: currentColor;
+box-shadow: 0 0 10px currentColor;
+}
+.tab-btn:hover {
+color: #fff;
+background: rgba(255,255,255,0.05);
+}
+.animate-in { animation: slideUp 0.5s ease-out forwards; }
+.card-hover {
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+transform: translateY(-4px) scale(1.02);
+box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255,255,255,0.05);
+}
+.ritual-section {
+background: rgba(0,0,0,0.4);
+border-left: 4px solid;
+padding: 12px 16px;
+margin: 12px 0;
+font-size: 0.9rem;
+border-radius: 0 6px 6px 0;
+background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.02));
+}
+.ritual-label {
+font-weight: bold;
+text-transform: uppercase;
+font-size: 0.7rem;
+letter-spacing: 2px;
+margin-bottom: 8px;
+display: block;
+opacity: 0.8;
+font-family: 'Share Tech Mono', monospace;
+}
+.stat-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 8px 0;
+border-bottom: 1px solid #222;
+transition: all 0.2s ease;
+}
+.stat-row:hover {
+background: rgba(255,255,255,0.02);
+padding-left: 8px;
+padding-right: 8px;
+margin: 0 -8px;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-label { color: #888; font-size: 0.85rem; letter-spacing: 0.5px; }
+.stat-value { font-family: 'Share Tech Mono', monospace; font-size: 1.1rem; color: #fff; }
+.stat-edit { color: #555; cursor: pointer; margin-left: 8px; transition: all 0.2s ease; }
+.stat-edit:hover { color: #fff; transform: scale(1.2); }
+.nav-glow {
+position: relative;
+}
+.nav-glow::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.5), transparent);
+}
+.bg-pattern {
+background-image:
+radial-gradient(circle at 20% 50%, rgba(239, 68, 68, 0.03) 0%, transparent 50%),
+radial-gradient(circle at 80% 20%, rgba(239, 68, 68, 0.03) 0%, transparent 50%);
+}
+.input-glow {
+transition: all 0.3s ease;
+}
+.input-glow:focus {
+box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+border-color: rgba(239, 68, 68, 0.5);
+}
+.btn-primary {
+position: relative;
+overflow: hidden;
+transition: all 0.3s ease;
+}
+.btn-primary::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+transition: left 0.5s ease;
+}
+.btn-primary:hover::before {
+left: 100%;
+}
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+}
+.modal-backdrop {
+background: radial-gradient(circle at center, rgba(20,20,20,0.95) 0%, rgba(0,0,0,0.98) 100%);
+}
+.toast-animate {
+animation: slideUp 0.4s ease-out forwards;
+}
+.text-glow {
+text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+.featured-phrase {
+background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(0,0,0,0.3));
+border-left: 4px solid #ef4444;
+padding: 16px 20px;
+margin: 20px 0;
+font-style: italic;
+position: relative;
+}
+.featured-phrase::before {
+content: '"';
+font-size: 3rem;
+color: #ef4444;
+opacity: 0.3;
+position: absolute;
+top: -10px;
+left: 10px;
+font-family: Georgia, serif;
+}
+.featured-phrase::after {
+content: '"';
+font-size: 3rem;
+color: #ef4444;
+opacity: 0.3;
+position: absolute;
+bottom: -30px;
+right: 10px;
+font-family: Georgia, serif;
+}
+.dead-badge {
+position: absolute;
+top: 10px;
+right: 10px;
+background: rgba(0,0,0,0.8);
+border: 2px solid #ef4444;
+color: #ef4444;
+padding: 8px 16px;
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 2px;
+z-index: 50;
+}
+.character-banner {
+width: 100%;
+height: 200px;
+object-fit: cover;
+border-radius: 12px 12px 0 0;
+}
+.wiki-link {
+position: absolute;
+top: 15px;
+left: 15px;
+z-index: 30;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 8px 16px;
+background: rgba(0,0,0,0.8);
+border: 1px solid rgba(239, 68, 68, 0.5);
+border-radius: 8px;
+color: #ef4444;
+text-decoration: none;
+font-size: 0.85rem;
+transition: all 0.3s ease;
+backdrop-filter: blur(4px);
+}
+.wiki-link:hover {
+background: rgba(239, 68, 68, 0.3);
+border-color: #ef4444;
+color: #fff;
+}
+.filter-input {
+background: rgba(0,0,0,0.3);
+border: 1px solid #333;
+border-radius: 8px;
+padding: 10px 16px;
+color: #fff;
+width: 100%;
+margin-bottom: 16px;
+}
+.filter-input:focus {
+outline: none;
+border-color: #ef4444;
+}
+.source-tag {
+display: inline-block;
+background: rgba(255,255,255,0.1);
+padding: 4px 10px;
+border-radius: 4px;
+font-size: 0.75rem;
+color: #9ca3af;
+margin-top: 8px;
+}
+.ritual-list-item {
+background: rgba(0,0,0,0.4);
+border: 1px solid #333;
+border-radius: 8px;
+margin-bottom: 12px;
+overflow: hidden;
+transition: all 0.3s ease;
+}
+.ritual-list-item:hover {
+border-color: #444;
+}
+.ritual-gallery {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+gap: 16px;
+}
+.ritual-card {
+background: rgba(0,0,0,0.4);
+border: 1px solid #333;
+border-radius: 12px;
+overflow: hidden;
+transition: all 0.3s ease;
+}
+.ritual-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+.blood-stain {
+background-image: radial-gradient(circle at 30% 40%, rgba(139, 0, 0, 0.4) 0%, transparent 50%),
+radial-gradient(circle at 70% 60%, rgba(139, 0, 0, 0.3) 0%, transparent 40%);
+}
+.ritual-actions {
+position: absolute;
+right: 45px;
+top: 50%;
+transform: translateY(-50%);
+display: flex;
+gap: 6px;
+z-index: 15;
+}
+.ritual-action-btn {
+width: 28px;
+height: 28px;
+border-radius: 4px;
+background: rgba(0,0,0,0.6);
+border: 1px solid rgba(255,255,255,0.1);
+color: rgba(255,255,255,0.5);
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: all 0.2s ease;
+font-size: 0.75rem;
+}
+.ritual-action-btn:hover {
+color: #fff;
+background: rgba(255,255,255,0.15);
+transform: scale(1.1);
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-op-accent selection:text-white">
+<nav class="bg-op-panel/95 backdrop-blur-md border-b border-op-border sticky top-0 z-50 nav-glow shadow-lg shadow-black/50">
+<div class="container mx-auto px-4 py-3 flex justify-between items-center">
+<div class="flex items-center gap-3 cursor-pointer group" onclick="showDashboard()">
+<div class="relative">
+<i class="fa-solid fa-skull-crossbones text-op-accent text-2xl transition-transform group-hover:scale-110"></i>
+<div class="absolute inset-0 bg-op-accent/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<h1 class="font-serif text-xl font-bold tracking-widest text-white group-hover:text-glow transition-all">
+EXT<span class="text-op-accent">ERMINIO</span>
+</h1>
+</div>
+<div class="flex gap-3">
+<button id="btn-save" onclick="saveCharacter()" class="hidden btn-primary bg-green-700 hover:bg-green-600 text-white px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-green-900/30 border border-green-800">
+<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar
+</button>
+<button onclick="createNewCharacter()" class="btn-primary bg-op-accent hover:bg-red-600 text-white px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-red-900/40 border border-red-800">
+<i class="fa-solid fa-plus mr-2"></i>Nova Ficha
+</button>
+</div>
+</div>
+</nav>
+<main id="app" class="flex-grow container mx-auto px-2 md:px-4 py-6 relative z-0">
+</main>
+<div id="modal-container" class="fixed inset-0 z-[100] hidden modal-backdrop backdrop-blur-sm flex items-center justify-center p-4">
+</div>
+<div id="toast" class="fixed bottom-5 right-5 bg-op-panel border-l-4 border-op-accent text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-500 z-[110] flex items-center gap-3 border border-op-borderLight">
+<i class="fa-solid fa-circle-check text-op-accent text-lg"></i>
+<span id="toast-msg" class="font-medium">Notificação</span>
+</div>
+<script>
+const ATTRIBUTES = ['FOR', 'AGI', 'INT', 'VIG', 'PRE'];
+const CLASSES = ['Combatente', 'Especialista', 'Ocultista', 'Sobrevivente'];
+const SKILLS_DB = [
+{ name: 'Acrobacia', attr: 'AGI' }, { name: 'Adestramento', attr: 'PRE' }, { name: 'Artes', attr: 'PRE' },
+{ name: 'Atletismo', attr: 'FOR' }, { name: 'Atualidades', attr: 'INT' }, { name: 'Ciências', attr: 'INT' },
+{ name: 'Crime', attr: 'AGI' }, { name: 'Diplomacia', attr: 'PRE' }, { name: 'Enganação', attr: 'PRE' },
+{ name: 'Fortitude', attr: 'VIG' }, { name: 'Furtividade', attr: 'AGI' }, { name: 'Iniciativa', attr: 'AGI' },
+{ name: 'Intimidação', attr: 'PRE' }, { name: 'Intuição', attr: 'PRE' }, { name: 'Investigação', attr: 'INT' },
+{ name: 'Luta', attr: 'FOR' }, { name: 'Medicina', attr: 'INT' }, { name: 'Ocultismo', attr: 'INT' },
+{ name: 'Percepção', attr: 'PRE' }, { name: 'Pilotagem', attr: 'AGI' }, { name: 'Profissão', attr: 'INT', custom: true },
+{ name: 'Reflexos', attr: 'AGI' }, { name: 'Religião', attr: 'PRE' }, { name: 'Sobrevivência', attr: 'INT' },
+{ name: 'Tática', attr: 'INT' }, { name: 'Tecnologia', attr: 'INT' }, { name: 'Vontade', attr: 'PRE' }
+];
+const ELEMENTS = {
+blood: { name: 'Sangue', color: 'op-blood', class: 'el-blood', bg: 'bg-red-900/25', border: 'border-red-800', gradient: 'from-red-900/30 to-black', icon: 'fa-droplet' },
+death: { name: 'Morte', color: 'op-death', class: 'el-death', bg: 'bg-zinc-800/35', border: 'border-zinc-600', gradient: 'from-zinc-800/30 to-black', icon: 'fa-skull' },
+energy: { name: 'Energia', color: 'op-energy', class: 'el-energy', bg: 'bg-purple-900/25', border: 'border-purple-800', gradient: 'from-purple-900/30 to-black', icon: 'fa-bolt' },
+knowledge: { name: 'Conhecimento', color: 'op-knowledge', class: 'el-knowledge', bg: 'bg-amber-900/25', border: 'border-amber-800', gradient: 'from-amber-900/30 to-black', icon: 'fa-eye' },
+fear: { name: 'Medo', color: 'op-fear', class: 'el-fear', bg: 'bg-blue-900/25', border: 'border-blue-800', gradient: 'from-blue-900/30 to-black', icon: 'fa-circle-question' },
+clausura: { name: 'Clausura', color: 'op-clausura', class: 'el-clausura', bg: 'bg-emerald-900/25', border: 'border-emerald-800', gradient: 'from-emerald-900/30 to-black', icon: 'fa-shield-halved' }
+};
+const ITEM_TYPES = ['Arma', 'Proteção', 'Acessório', 'Explosivo', 'Item Operacional', 'Item Paranormal', 'Amaldiçoado', 'Outro'];
+const CHAR_SUBTYPES = {
+'Habilidade': ['Origem', 'Classe', 'Outros'],
+'Poder': ['Classe', 'Geral', 'Paranormal', 'Outros'],
+'Alteração': ['Peso da Idade', 'Alteração de NEX', 'Outros']
+};
+const DEFAULT_IMAGE = 'https://i.imgur.com/f6iEHrh.png';
+const BG_OPTIONS = [
+{ name: 'Padrão', value: 'default' },
+{ name: 'Sangue', value: 'blood' },
+{ name: 'Morte', value: 'death' },
+{ name: 'Energia', value: 'energy' },
+{ name: 'Conhecimento', value: 'knowledge' },
+{ name: 'Medo', value: 'fear' },
+{ name: 'Clausura', value: 'clausura' },
+{ name: 'Escuro', value: 'dark' },
+{ name: 'Personalizado', value: 'custom' }
+];
+let characters = JSON.parse(localStorage.getItem('exterminio_chars')) || [];
+let currentCharId = null;
+let currentChar = null;
+let activeTab = 'Perícias';
+let filterTexts = { characteristics: '', rituals: '', inventory: '' };
+window.onload = () => {
+const hash = window.location.hash.substring(1);
+if (hash) {
+try {
+const importedChar = JSON.parse(atob(hash));
+importedChar.id = Date.now().toString();
+importedChar.lastUpdated = Date.now();
+characters.push(importedChar);
+saveCharacters();
+showToast('Personagem importado com sucesso!');
+window.history.replaceState(null, null, ' ');
+} catch (e) { console.error(e); }
+}
+showDashboard();
+};
+function saveCharacters() {
+localStorage.setItem('exterminio_chars', JSON.stringify(characters));
+}
+function showDashboard() {
+currentCharId = null;
+currentChar = null;
+activeTab = 'Perícias';
+document.getElementById('btn-save').classList.add('hidden');
+const app = document.getElementById('app');
+const campaigns = {};
+characters.forEach(c => {
+const camp = c.campaign || 'Sem Campanha';
+if (!campaigns[camp]) campaigns[camp] = [];
+campaigns[camp].push(c);
+});
+const sortedCampaigns = Object.entries(campaigns).sort((a, b) => {
+const maxA = Math.max(...a[1].map(c => c.lastUpdated || 0));
+const maxB = Math.max(...b[1].map(c => c.lastUpdated || 0));
+return maxB - maxA;
+});
+let html = `
+<div class="animate-in">
+<h2 class="text-3xl font-serif mb-8 text-center text-gray-200 tracking-widest text-glow">
+<i class="fa-solid fa-folder-open mr-3 text-op-accent"></i>ARQUIVOS DE AGENTES
+</h2>
+<div class="flex justify-end mb-6 gap-3">
+<button onclick="exportAllCharacters()" class="btn-primary bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">
+<i class="fa-solid fa-file-export mr-2"></i>Exportar Tudo
+</button>
+<label class="btn-primary bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+<i class="fa-solid fa-file-import mr-2"></i>Importar
+<input type="file" accept=".json" onchange="importCharacters(this)" class="hidden">
+</label>
+</div>
+`;
+for (const [camp, chars] of sortedCampaigns) {
+const sortedChars = [...chars].sort((a, b) => a.name.localeCompare(b.name));
+html += `
+<div class="mb-10">
+<h3 class="text-op-accent font-bold mb-5 border-b border-op-border pb-3 uppercase tracking-wider text-sm flex items-center bg-gradient-to-r from-op-accent/10 to-transparent px-4 py-2 rounded-lg">
+<i class="fa-solid fa-folder-tree mr-3 animate-pulse-slow"></i>${camp}
+<span class="ml-auto text-xs bg-op-accent/20 px-2 py-1 rounded">${sortedChars.length} agente${sortedChars.length > 1 ? 's' : ''}</span>
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+`;
+sortedChars.forEach(c => {
+const elData = c.affinity ? ELEMENTS[c.affinity] : null;
+const borderClass = elData ? elData.class : 'border-gray-700';
+const gradientClass = elData ? elData.gradient : 'from-gray-800/30 to-black';
+const charImage = c.image || DEFAULT_IMAGE;
+html += `
+<div class="bg-op-panel border ${borderClass} rounded-xl overflow-hidden card-hover group relative shadow-xl bg-gradient-to-br ${gradientClass}">
+${c.settings?.dead ? '<div class="dead-badge"><i class="fa-solid fa-skull mr-2"></i>Morto</div>' : ''}
+<div class="h-36 bg-gray-900 relative overflow-hidden">
+${c.banner ? `<img src="${c.banner}" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition duration-700 group-hover:scale-110 ${c.settings?.dead ? 'grayscale' : ''}">` : ''}
+<div class="absolute inset-0 bg-gradient-to-t from-op-panel via-op-panel/50 to-transparent"></div>
+<div class="absolute bottom-3 left-3 flex gap-2 -translate-y-2">
+<span class="text-xs font-mono bg-black/80 px-3 py-1 rounded-full text-gray-200 border border-gray-600 backdrop-blur-sm">
+<i class="fa-solid fa-star text-op-accent mr-1"></i>NVL ${c.level}
+</span>
+${elData ? `<span class="text-xs font-mono bg-black/80 px-3 py-1 rounded-full text-gray-200 border border-gray-600 backdrop-blur-sm ${elData.class}"><i class="fa-solid ${elData.icon} mr-1"></i>${elData.name}</span>` : ''}
+</div>
+</div>
+<div class="p-5 relative -mt-10">
+<div class="w-20 h-20 rounded-xl border-3 border-op-panel bg-gray-800 overflow-hidden shadow-2xl mb-4 float-left mr-4 ring-2 ring-white/10 group-hover:ring-white/30 transition-all ${c.settings?.dead ? 'grayscale' : ''}">
+<img src="${charImage}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 ${c.settings?.dead ? 'grayscale' : ''}">
+</div>
+<h4 class="font-serif text-xl font-bold text-white mb-2 leading-tight group-hover:text-op-accent transition-colors">${c.name}</h4>
+<p class="text-xs text-gray-400 mb-4 font-mono flex items-center gap-2">
+<span class="bg-gray-800 px-2 py-0.5 rounded">${c.class}</span>
+<span class="text-gray-600">•</span>
+<span class="bg-gray-800 px-2 py-0.5 rounded">${c.path}</span>
+</p>
+<div class="clear-both"></div>
+<div class="flex gap-2 mt-4 pt-3 border-t border-gray-800">
+<button onclick="loadCharacter('${c.id}')" class="flex-1 bg-gradient-to-r from-gray-800 to-gray-700 hover:from-gray-700 hover:to-gray-600 text-white py-2.5 rounded-lg text-xs font-bold uppercase tracking-wide transition border border-gray-600 shadow-lg hover:shadow-xl">
+<i class="fa-solid fa-eye mr-2"></i>Abrir
+</button>
+<button onclick="exportCharacter('${c.id}')" class="px-4 bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white rounded-lg border border-gray-700 transition" title="Compartilhar">
+<i class="fa-solid fa-share-nodes"></i>
+</button>
+<button onclick="deleteCharacter('${c.id}')" class="px-4 bg-gray-800 hover:bg-red-900/30 text-gray-400 hover:text-red-500 rounded-lg border border-gray-700 transition" title="Excluir">
+<i class="fa-solid fa-trash"></i>
+</button>
+</div>
+</div>
+</div>
+`;
+});
+html += `</div></div>`;
+}
+if (characters.length === 0) {
+html += `
+<div class="text-center text-gray-500 py-24 font-mono bg-op-panel/50 rounded-xl border border-op-border">
+<i class="fa-solid fa-radar text-5xl mb-6 animate-pulse-slow text-op-accent"></i>
+<p class="text-lg">NENHUM DADO ENCONTRADO NO SISTEMA</p>
+<p class="text-sm mt-2 text-gray-600">Crie sua primeira ficha para começar</p>
+</div>
+`;
+}
+html += `</div>`;
+app.innerHTML = html;
+}
+function loadCharacter(id) {
+currentCharId = id;
+const rawChar = characters.find(c => c.id === id);
+if (!rawChar) {
+showToast('Erro: Personagem não encontrado');
+showDashboard();
+return;
+}
+currentChar = JSON.parse(JSON.stringify(rawChar));
+if (!currentChar.stats) {
+currentChar.stats = {
+maxHP: 20, currentHP: 20,
+maxPE: 10, currentPE: 10,
+maxSAN: 10, currentSAN: 10,
+defense: 10, block: 10, dodge: 10,
+displacement: 9, maxLoad: 5, currentLoad: 0,
+dtRitual: 10
+};
+}
+if (!currentChar.statFormulas) currentChar.statFormulas = {};
+if (!currentChar.bonuses) currentChar.bonuses = {};
+if (!currentChar.skillBonuses) currentChar.skillBonuses = {};
+if (!currentChar.attributes) currentChar.attributes = { FOR: 1, AGI: 1, INT: 1, VIG: 1, PRE: 1 };
+if (!currentChar.skills) currentChar.skills = {};
+if (!currentChar.characteristics) currentChar.characteristics = [];
+if (!currentChar.rituals) currentChar.rituals = [];
+if (!currentChar.inventory) currentChar.inventory = [];
+if (!currentChar.settings) currentChar.settings = { dead: false, featuredPhrase: '', wikiUrl: '', usePD: false, usePP: false, usePS: false, maxPD: 10, currentPD: 10, maxPP: 10, currentPP: 10, maxPS: 10, currentPS: 10, ritualViewMode: 'list', bgType: 'default', bgCustom: '' };
+if (!currentChar.mission) currentChar.mission = { name: '', notes: '' };
+currentChar.lastUpdated = Date.now();
+document.getElementById('btn-save').classList.remove('hidden');
+activeTab = 'Perícias';
+renderSheet();
+}
+function evaluateFormula(formula, defaultValue) {
+if (!formula || formula.trim() === '') return defaultValue;
+try {
+const cleaned = formula.replace(/[^0-9+\-*/().\s]/g, '');
+if (cleaned === '') return defaultValue;
+return eval(cleaned);
+} catch (e) {
+return defaultValue;
+}
+}
+function getBgStyle(bgType, bgCustom) {
+if (bgType === 'custom' && bgCustom) {
+return `background-image: url('${bgCustom}'); background-size: cover; background-position: center;`;
+}
+const gradients = {
+'default': 'radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0a0a0a 40%, #050505 100%)',
+'blood': 'radial-gradient(circle at 50% 0%, #7f1d1d 0%, #450a0a 40%, #050505 100%)',
+'death': 'radial-gradient(circle at 50% 0%, #3f3f46 0%, #18181b 40%, #050505 100%)',
+'energy': 'radial-gradient(circle at 50% 0%, #6b21a8 0%, #3b0764 40%, #050505 100%)',
+'knowledge': 'radial-gradient(circle at 50% 0%, #b8860b 0%, #78350f 40%, #050505 100%)',
+'fear': 'radial-gradient(circle at 50% 0%, #1e3a8a 0%, #1e1b4b 40%, #050505 100%)',
+'clausura': 'radial-gradient(circle at 50% 0%, #065f46 0%, #022c22 40%, #050505 100%)',
+'dark': 'radial-gradient(circle at 50% 0%, #000000 0%, #0a0a0a 40%, #050505 100%)'
+};
+return `background-image: ${gradients[bgType] || gradients['default']}, url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a1a1a' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-size: cover, 60px 60px;`;
+}
+function renderSheet() {
+if (!currentChar) {
+showDashboard();
+return;
+}
+const app = document.getElementById('app');
+const c = currentChar;
+const elData = c.affinity ? ELEMENTS[c.affinity] : null;
+const themeClass = elData ? elData.class : '';
+const themeColor = elData ? elData.color : 'op-accent';
+const themeIcon = elData ? elData.icon : 'fa-shield-halved';
+const s = c.stats;
+const isDead = c.settings?.dead || false;
+const bgStyle = getBgStyle(c.settings?.bgType || 'default', c.settings?.bgCustom || '');
+document.body.style = bgStyle;
+if (isDead) {
+document.body.classList.add('dead-mode');
+} else {
+document.body.classList.remove('dead-mode');
+}
+const charImage = c.image || DEFAULT_IMAGE;
+app.innerHTML = `
+<div class="animate-in max-w-7xl mx-auto pb-20">
+<div class="bg-op-panel border-b ${themeClass} rounded-t-2xl shadow-2xl relative overflow-hidden mb-6 bg-pattern">
+${c.banner ? `<img src="${c.banner}" class="character-banner w-full h-48 object-cover ${isDead ? 'grayscale' : ''}" onclick="editField('banner')">
+<div class="absolute top-4 right-4 opacity-0 hover:opacity-100 transition-opacity">
+<button class="bg-black/70 text-white px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-camera mr-1"></i>Editar Banner</button>
+</div>` : ''}
+${c.settings?.wikiUrl ? `
+<a href="${c.settings.wikiUrl}" target="_blank" class="wiki-link">
+<i class="fa-solid fa-book-open"></i>
+<span>Ver na Wiki</span>
+<i class="fa-solid fa-external-link-alt text-xs"></i>
+</a>
+` : ''}
+<div class="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
+<i class="fa-solid ${themeIcon} text-[200px] animate-float"></i>
+</div>
+${isDead ? '<div class="dead-badge"><i class="fa-solid fa-skull mr-2"></i>MORTO</div>' : ''}
+<div class="absolute inset-0 bg-gradient-to-br from-transparent via-${themeColor}/5 to-transparent pointer-events-none"></div>
+<div class="flex flex-col md:flex-row gap-8 relative z-10 p-8">
+<div class="w-40 h-40 md:w-48 md:h-48 flex-shrink-0 relative group cursor-pointer" onclick="editField('image')">
+<img src="${charImage}" class="w-full h-full object-cover rounded-2xl border-3 ${themeClass} shadow-2xl transition duration-500 group-hover:scale-105 ${isDead ? 'grayscale' : ''}">
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition rounded-2xl backdrop-blur-sm">
+<i class="fa-solid fa-camera text-white text-2xl"></i>
+</div>
+<div class="absolute -bottom-2 -right-2 w-12 h-12 ${themeClass} rounded-full flex items-center justify-center shadow-lg">
+<i class="fa-solid ${themeIcon} text-white"></i>
+</div>
+</div>
+<div class="flex-grow grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-8 space-y-3">
+<div class="flex items-center gap-3 group">
+<label class="text-xs text-gray-500 uppercase w-20 font-bold tracking-wider">Nome</label>
+<input type="text" value="${c.name}" onchange="updateChar('name', this.value)" ${isDead ? 'disabled' : ''} class="bg-transparent border-b border-gray-700 text-white font-serif text-2xl font-bold focus:border-${themeColor} focus:outline-none w-full input-glow py-1 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div class="flex items-center gap-3">
+<label class="text-xs text-gray-500 uppercase w-20 font-bold tracking-wider">Jogador</label>
+<input type="text" value="${c.player}" onchange="updateChar('player', this.value)" ${isDead ? 'disabled' : ''} class="bg-transparent border-b border-gray-700 text-gray-300 text-sm focus:border-${themeColor} focus:outline-none w-full input-glow py-1 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div class="flex items-center gap-3">
+<label class="text-xs text-gray-500 uppercase w-20 font-bold tracking-wider">Campanha</label>
+<input type="text" value="${c.campaign || ''}" onchange="updateChar('campaign', this.value)" ${isDead ? 'disabled' : ''} class="bg-transparent border-b border-gray-700 text-gray-300 text-sm focus:border-${themeColor} focus:outline-none w-full input-glow py-1 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div class="grid grid-cols-3 gap-4 mt-4">
+<div>
+<label class="text-xs text-gray-500 uppercase block mb-2 font-bold tracking-wider">Origem</label>
+<input type="text" value="${c.origin}" onchange="updateChar('origin', this.value)" ${isDead ? 'disabled' : ''} class="bg-gray-900/70 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 w-full focus:border-${themeColor} focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="text-xs text-gray-500 uppercase block mb-2 font-bold tracking-wider">Classe</label>
+<select onchange="updateChar('class', this.value)" ${isDead ? 'disabled' : ''} class="bg-gray-900/70 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 w-full focus:border-${themeColor} focus:outline-none input-glow transition-all cursor-pointer ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+${CLASSES.map(cl => `<option value="${cl}" ${c.class === cl ? 'selected' : ''}>${cl}</option>`).join('')}
+</select>
+</div>
+<div>
+<label class="text-xs text-gray-500 uppercase block mb-2 font-bold tracking-wider">Trilha</label>
+<input type="text" value="${c.path}" onchange="updateChar('path', this.value)" ${isDead ? 'disabled' : ''} class="bg-gray-900/70 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 w-full focus:border-${themeColor} focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 bg-gradient-to-br from-gray-900/80 to-gray-800/50 rounded-xl border border-gray-700 p-5 flex flex-col justify-center shadow-inner">
+<div class="flex justify-between items-center mb-4 pb-4 border-b border-gray-700">
+<span class="text-xs text-gray-500 uppercase font-bold tracking-wider">Nível</span>
+<div class="flex items-center gap-3">
+<button onclick="modLevel(-1)" ${isDead ? 'disabled' : ''} class="w-8 h-8 bg-gray-800 hover:bg-gray-700 rounded-lg text-white text-sm transition-all hover:scale-110 shadow-lg ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-minus"></i></button>
+<span class="text-3xl font-mono font-bold text-white w-12 text-center text-glow">${c.level}</span>
+<button onclick="modLevel(1)" ${isDead ? 'disabled' : ''} class="w-8 h-8 bg-gray-800 hover:bg-gray-700 rounded-lg text-white text-sm transition-all hover:scale-110 shadow-lg ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-plus"></i></button>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-gray-500 uppercase font-bold tracking-wider">NEX</span>
+<div class="flex items-center gap-3">
+<button onclick="modNex(-5)" ${isDead ? 'disabled' : ''} class="w-8 h-8 bg-gray-800 hover:bg-gray-700 rounded-lg text-white text-sm transition-all hover:scale-110 shadow-lg ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-minus"></i></button>
+<span class="text-xl font-mono font-bold text-${themeColor} w-16 text-center">${c.nex}%</span>
+<button onclick="modNex(5)" ${isDead ? 'disabled' : ''} class="w-8 h-8 bg-gray-800 hover:bg-gray-700 rounded-lg text-white text-sm transition-all hover:scale-110 shadow-lg ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-plus"></i></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+${c.settings?.featuredPhrase ? `
+<div class="featured-phrase text-center text-lg text-gray-300 font-serif italic">
+${c.settings.featuredPhrase}
+</div>
+` : ''}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 px-2">
+<div class="lg:col-span-3 space-y-6">
+<div class="bg-op-panel p-6 rounded-xl border border-op-border relative shadow-xl bg-pattern">
+<h3 class="text-center text-xs font-bold text-gray-500 mb-6 uppercase tracking-widest">
+<i class="fa-solid fa-dna mr-2"></i>Atributos
+</h3>
+<div class="hex-wrapper">
+<div class="hex-center text-white">
+<span class="text-xs text-gray-500 uppercase tracking-wider">Atr</span>
+</div>
+<div class="hex-stat pos-top" onclick="${isDead ? '' : `editAttribute('AGI')`}">
+<span class="val">${c.attributes.AGI}</span>
+<span class="label">AGI</span>
+</div>
+<div class="hex-stat pos-top-right" onclick="${isDead ? '' : `editAttribute('INT')`}">
+<span class="val">${c.attributes.INT}</span>
+<span class="label">INT</span>
+</div>
+<div class="hex-stat pos-bot-right" onclick="${isDead ? '' : `editAttribute('VIG')`}">
+<span class="val">${c.attributes.VIG}</span>
+<span class="label">VIG</span>
+</div>
+<div class="hex-stat pos-bot-left" onclick="${isDead ? '' : `editAttribute('PRE')`}">
+<span class="val">${c.attributes.PRE}</span>
+<span class="label">PRE</span>
+</div>
+<div class="hex-stat pos-top-left" onclick="${isDead ? '' : `editAttribute('FOR')`}">
+<span class="val">${c.attributes.FOR}</span>
+<span class="label">FOR</span>
+</div>
+</div>
+</div>
+<div class="space-y-5 bg-op-panel p-6 rounded-xl border border-op-border shadow-xl">
+${renderVitalBar('PV', s.maxHP, s.currentHP, 'bg-red-700', 'hp', isDead)}
+${c.settings?.usePD ? renderVitalBar('PD', c.settings.maxPD, c.settings.currentPD, 'bg-op-determination', 'pd', isDead) : renderVitalBar('PE', s.maxPE, s.currentPE, 'bg-op-effort', 'pe', isDead)}
+${c.settings?.usePD ? '' : renderVitalBar('SAN', s.maxSAN, s.currentSAN, 'bg-op-sanity', 'san', isDead)}
+${c.settings?.usePP ? renderVitalBar('PP', c.settings.maxPP, c.settings.currentPP, c.affinity ? `bg-${ELEMENTS[c.affinity].color}` : 'bg-gray-600', 'pp', isDead) : ''}
+${c.settings?.usePS ? renderVitalBar('PS', c.settings.maxPS, c.settings.currentPS, 'bg-op-bloodPoint blood-stain', 'ps', isDead) : ''}
+</div>
+<div class="bg-op-panel p-6 rounded-xl border border-op-border shadow-xl">
+<h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 flex items-center">
+<i class="fa-solid fa-shield-halved mr-2"></i>Defesas
+</h3>
+${renderStatRow('Defesa', s.defense, 'defense', isDead)}
+${renderStatRow('Bloqueio', s.block, 'block', isDead)}
+${renderStatRow('Esquiva', s.dodge, 'dodge', isDead)}
+<div class="pt-4 border-t border-gray-800 mt-4 space-y-2">
+${renderStatRow('Desloc.', s.displacement + 'm', 'displacement', isDead)}
+${renderStatRow('Carga', `${s.currentLoad}/${s.maxLoad}`, 'load', true, isDead)}
+</div>
+</div>
+</div>
+<div class="lg:col-span-9">
+<div class="flex overflow-x-auto border-b border-op-border mb-6 gap-2 bg-op-panel/70 p-2 rounded-t-xl shadow-lg">
+${['Perícias', 'Combate', 'Características', 'Rituais', 'Inventário', 'Descrição', 'Missão', 'Configurações'].map(tab => `
+<button onclick="switchTab('${tab}')" id="tab-${tab}" class="tab-btn px-5 py-3 text-xs font-bold text-gray-500 hover:text-white whitespace-nowrap transition border-b-2 border-transparent uppercase tracking-wide rounded-t-lg">
+${tab}
+</button>
+`).join('')}
+<a href="referencia.html" target="_blank" class="tab-btn px-4 py-3 text-gray-500 hover:text-white transition border-b-2 border-transparent rounded-t-lg" title="Referência">
+<i class="fa-solid fa-book"></i>
+</a>
+</div>
+<div id="tab-content" class="min-h-[500px] bg-op-panel/50 p-6 rounded-b-xl border border-op-border border-t-0 shadow-xl backdrop-blur-sm">
+</div>
+</div>
+</div>
+</div>
+`;
+switchTab(activeTab);
+}
+function renderVitalBar(label, max, current, colorClass, type, isDead = false) {
+const formula = currentChar.statFormulas?.[type] || '';
+const pct = Math.min(100, Math.max(0, (current / max) * 100));
+return `
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="font-bold text-gray-400 uppercase tracking-wider">${label}</span>
+<span class="font-mono text-white">${current} / ${max}</span>
+</div>
+<div class="progress-container group" onclick="${isDead ? '' : `openBonusModal('${type}')`}">
+<div class="progress-fill ${colorClass}" style="width: ${pct}%"></div>
+<div class="progress-text">${current} / ${max}${formula ? ` (${formula})` : ''}</div>
+<div class="progress-settings" onclick="event.stopPropagation(); ${isDead ? '' : `openBonusModal('${type}')`}"><i class="fa-solid fa-gear"></i></div>
+</div>
+<div class="grid grid-cols-4 gap-2 mt-2">
+<button onclick="modStat('${type}', -5)" ${isDead ? 'disabled' : ''} class="bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded-lg text-gray-400 hover:text-white transition-all hover:scale-105 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">-5</button>
+<button onclick="modStat('${type}', -1)" ${isDead ? 'disabled' : ''} class="bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded-lg text-gray-400 hover:text-white transition-all hover:scale-105 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">-1</button>
+<button onclick="modStat('${type}', 1)" ${isDead ? 'disabled' : ''} class="bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded-lg text-gray-400 hover:text-white transition-all hover:scale-105 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">+1</button>
+<button onclick="modStat('${type}', 5)" ${isDead ? 'disabled' : ''} class="bg-gray-800 hover:bg-gray-700 text-xs py-2 rounded-lg text-gray-400 hover:text-white transition-all hover:scale-105 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">+5</button>
+</div>
+</div>
+`;
+}
+function renderStatRow(label, value, type, isLoad = false, isDead = false) {
+return `
+<div class="stat-row">
+<span class="stat-label">${label}</span>
+<div class="flex items-center">
+<span class="stat-value">${value}</span>
+<span class="stat-edit" onclick="${isDead ? '' : `openBonusModal('${type}')`}" ${isDead ? '' : 'title="Editar"'}><i class="fa-solid fa-gear"></i></span>
+</div>
+</div>
+`;
+}
+function switchTab(tabName) {
+activeTab = tabName;
+const contentDiv = document.getElementById('tab-content');
+const c = currentChar;
+const themeColor = c.affinity ? ELEMENTS[c.affinity].color : 'op-accent';
+const isDead = c.settings?.dead || false;
+document.querySelectorAll('.tab-btn').forEach(b => {
+b.classList.remove('active', `text-${themeColor}`, `border-${themeColor}`);
+if(b.innerText.toLowerCase().includes(tabName.toLowerCase()) || (tabName === 'referencia' && b.querySelector('fa-book'))) {
+b.classList.add('active', `text-${themeColor}`, `border-${themeColor}`);
+}
+});
+let html = '';
+if (tabName === 'Perícias') {
+html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fade-in">`;
+SKILLS_DB.forEach(skill => {
+const training = c.skills[skill.name] || 0;
+const otherBonus = c.skillBonuses[skill.name] || 0;
+const total = training + otherBonus;
+let colorClass = 'text-gray-400';
+if(total >= 15) colorClass = 'text-green-400';
+else if(total >= 10) colorClass = 'text-blue-400';
+else if(total >= 5) colorClass = 'text-gray-200';
+html += `
+<div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 flex justify-between items-center hover:border-gray-600 transition-all card-hover group">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-gray-500 w-10 bg-gray-800 px-2 py-1 rounded text-center">${skill.attr}</span>
+<span class="text-sm text-gray-300 group-hover:text-white transition-colors">${skill.name}</span>
+</div>
+<div class="flex items-center gap-3">
+<select onchange="updateSkillTraining('${skill.name}', this.value)" ${isDead ? 'disabled' : ''} class="bg-gray-800 border border-gray-700 text-xs rounded-lg px-2 py-1.5 text-gray-300 focus:border-white outline-none cursor-pointer hover:bg-gray-700 transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+<option value="0" ${training===0?'selected':''}>Destreinado</option>
+<option value="5" ${training===5?'selected':''}>Treinado</option>
+<option value="10" ${training===10?'selected':''}>Veterano</option>
+<option value="15" ${training===15?'selected':''}>Expert</option>
+</select>
+<div class="flex items-center gap-2">
+<span class="text-xs text-gray-500">+</span>
+<input type="number" value="${otherBonus}" onchange="updateSkillBonus('${skill.name}', this.value)" ${isDead ? 'disabled' : ''} class="w-12 bg-gray-800 border border-gray-700 text-xs rounded-lg px-2 py-1.5 text-center text-gray-300 focus:border-white outline-none hover:bg-gray-700 transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+<button onclick="openSkillBonusModal('${skill.name}')" ${isDead ? 'disabled' : ''} class="text-gray-600 hover:text-white transition-colors ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-gear text-xs"></i></button>
+</div>
+<span class="w-10 text-right font-mono font-bold ${colorClass} text-lg">${total}</span>
+</div>
+</div>
+`;
+});
+html += `</div>`;
+}
+else if (tabName === 'Combate') {
+html = `<div class="space-y-6 animate-fade-in">`;
+html += `<div><h3 class="text-lg font-bold text-gray-300 mb-4 border-b border-gray-700 pb-3 flex justify-between items-center">
+<span><i class="fa-solid fa-khanda mr-2 text-op-accent"></i>Armas</span>
+<button onclick="openItemModal('Arma')" ${isDead ? 'disabled' : ''} class="text-xs bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all hover:scale-105 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-plus mr-2"></i>Nova</button>
+</h3>`;
+const weapons = c.inventory.filter(i => i.type === 'Arma');
+if(weapons.length === 0) html += `<div class="text-gray-600 italic text-sm bg-gray-900/50 p-4 rounded-lg text-center"><i class="fa-solid fa-gun-slash mr-2"></i>Nenhuma arma registrada.</div>`;
+weapons.forEach((w) => {
+const realIdx = c.inventory.indexOf(w);
+const hitBonus = w.bonuses ? (w.bonuses.attack||0) : 0;
+html += `
+<div class="bg-gray-800/60 p-5 rounded-xl border-l-4 border-red-900 mb-3 group relative card-hover">
+<button onclick="deleteItem(${realIdx})" ${isDead ? 'disabled' : ''} class="absolute top-3 right-3 text-gray-600 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-trash"></i></button>
+<button onclick="openItemModal('Arma', ${realIdx})" ${isDead ? 'disabled' : ''} class="absolute top-3 right-10 text-gray-600 hover:text-white opacity-0 group-hover:opacity-100 transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-pen"></i></button>
+<div class="flex justify-between items-start cursor-pointer" onclick="toggleAccordion('weapon-${realIdx}')">
+<div>
+<div class="font-bold text-white text-lg flex items-center gap-3">
+${w.name}
+${w.equipped ? '<span class="text-[10px] bg-green-900/80 text-green-300 px-2 py-1 rounded-full backdrop-blur-sm"><i class="fa-solid fa-check mr-1"></i>EQUIPADA</span>' : ''}
+</div>
+<div class="text-xs text-gray-400 font-mono mt-2 flex gap-4">
+<span><i class="fa-solid fa-burst text-red-400 mr-1"></i>Dano: ${w.damage}</span>
+<span><i class="fa-solid fa-crosshairs text-yellow-400 mr-1"></i>Crit: ${w.crit || 'x2'}</span>
+<span><i class="fa-solid fa-arrows-to-circle text-blue-400 mr-1"></i>Alcance: ${w.range || '-'}</span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-xs text-gray-500 uppercase tracking-wider">Bônus Ataque</div>
+<div class="text-2xl font-bold text-red-400 text-glow">+${hitBonus}</div>
+</div>
+<i class="fa-solid fa-chevron-down text-gray-600 accordion-icon ml-4"></i>
+</div>
+<div id="weapon-${realIdx}" class="accordion-content">
+<div class="mt-4 pt-4 border-t border-gray-700 text-sm text-gray-300 grid grid-cols-2 gap-3">
+<div><span class="text-gray-500">Tipo:</span> <span class="text-white">${w.subtype || '-'}</span></div>
+<div><span class="text-gray-500">Empunhadura:</span> <span class="text-white">${w.grip || '-'}</span></div>
+<div><span class="text-gray-500">Dano Extra:</span> <span class="text-white">${w.extraDamage || '0'}</span></div>
+<div><span class="text-gray-500">Tipo Dano:</span> <span class="text-white">${w.damageType || '-'}</span></div>
+<div class="col-span-2"><span class="text-gray-500">Descrição:</span> <span class="text-white">${w.description || 'Sem descrição'}</span></div>
+<div class="col-span-2"><span class="text-gray-500">Melhorias:</span> <span class="text-blue-400">${w.improvements || 'Nenhuma'}</span></div>
+</div>
+<button onclick="toggleEquip(${realIdx})" ${isDead ? 'disabled' : ''} class="mt-4 w-full py-2.5 text-xs font-bold uppercase border border-gray-600 rounded-lg hover:bg-gray-700 transition-all ${w.equipped ? 'text-green-400 border-green-800 bg-green-900/20' : 'text-gray-400'} ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+${w.equipped ? '<i class="fa-solid fa-xmark mr-2"></i>Desequipar' : '<i class="fa-solid fa-check mr-2"></i>Equipar'}
+</button>
+</div>
+</div>
+`;
+});
+html += `</div></div>`;
+}
+else if (tabName === 'Características') {
+const groups = { 'Habilidade': CHAR_SUBTYPES['Habilidade'], 'Poder': CHAR_SUBTYPES['Poder'], 'Alteração': CHAR_SUBTYPES['Alteração'] };
+html = `<div class="space-y-6 animate-fade-in">`;
+for (const [type, subtypes] of Object.entries(groups)) {
+html += `
+<div class="bg-gray-900/30 rounded-xl p-4 border border-gray-800">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider flex items-center">
+<i class="fa-solid ${type === 'Habilidade' ? 'fa-star' : type === 'Poder' ? 'fa-bolt' : 'fa-dna'} mr-2 text-${themeColor}"></i>${type}s
+</h3>
+<div class="flex gap-2 flex-wrap">
+${subtypes.map(sub => `
+<button onclick="openCharModal('${type}', '${sub}')" ${isDead ? 'disabled' : ''} class="text-[10px] bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-lg border border-gray-700 text-gray-300 transition-all hover:scale-105 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-plus mr-1"></i>${sub}</button>
+`).join('')}
+</div>
+</div>
+<input type="text" placeholder="Filtrar por nome..." value="${filterTexts.characteristics}" oninput="filterTexts.characteristics = this.value; switchTab('Características')" class="filter-input">
+<div class="space-y-2">
+`;
+const items = c.characteristics.filter(ch => {
+const matchesType = ch.type === type;
+const matchesFilter = filterTexts.characteristics === '' || ch.name.toLowerCase().includes(filterTexts.characteristics.toLowerCase());
+return matchesType && matchesFilter;
+}).sort((a, b) => (a.level || 1) - (b.level || 1));
+if(items.length === 0) html += `<div class="text-xs text-gray-600 italic pl-3 py-2">Nenhum registro.</div>`;
+items.forEach((char) => {
+const realIdx = c.characteristics.indexOf(char);
+html += `
+<div class="bg-gray-900/60 border border-gray-800 rounded-xl overflow-hidden group card-hover">
+<div class="p-4 flex justify-between items-center cursor-pointer" onclick="toggleAccordion('char-${realIdx}')">
+<div class="flex items-center gap-3">
+<span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded uppercase tracking-wider">${char.subtype}</span>
+<span class="font-bold text-gray-200">${char.name}</span>
+${char.level ? `<span class="text-[10px] bg-${themeColor}/30 text-${themeColor} px-2 py-1 rounded tracking-wider">NVL ${char.level}</span>` : ''}
+</div>
+<div class="flex items-center gap-3">
+<button onclick="openCharModal('${type}', '${char.subtype}', ${realIdx})" ${isDead ? 'disabled' : ''} class="text-gray-600 hover:text-white opacity-0 group-hover:opacity-100 transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-pen"></i></button>
+<button onclick="deleteCharacteristic(${realIdx})" ${isDead ? 'disabled' : ''} class="text-gray-600 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-trash"></i></button>
+<i class="fa-solid fa-chevron-down text-gray-600 accordion-icon"></i>
+</div>
+</div>
+<div id="char-${realIdx}" class="accordion-content bg-black/30">
+<div class="p-4 text-sm text-gray-400 border-t border-gray-800">
+${char.description}
+${char.skillBonus ? `<div class="mt-3 text-xs text-blue-400 bg-blue-900/20 px-3 py-2 rounded-lg inline-block"><i class="fa-solid fa-plus mr-1"></i>Bônus Perícia: ${char.skillBonus}</div>` : ''}
+${char.source ? `<div class="source-tag"><i class="fa-solid fa-book mr-1"></i>Fonte: ${char.source}</div>` : ''}
+</div>
+</div>
+</div>
+`;
+});
+html += `</div></div>`;
+}
+html += `</div>`;
+}
+else if (tabName === 'Rituais') {
+const viewMode = c.settings?.ritualViewMode || 'list';
+html = `
+<div class="animate-fade-in">
+<div class="flex justify-between items-end mb-6 bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+<div class="flex gap-8 text-sm">
+<div>
+<span class="text-gray-500 block text-xs uppercase tracking-wider mb-2">DT Ritual</span>
+<div class="flex items-center gap-3">
+<span class="text-white font-bold text-2xl">${c.stats.dtRitual}</span>
+<button onclick="openBonusModal('dtRitual')" ${isDead ? 'disabled' : ''} class="text-gray-600 hover:text-white transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-gear"></i></button>
+</div>
+</div>
+<div>
+<span class="text-gray-500 block text-xs uppercase tracking-wider mb-2">Afinidade</span>
+<select onchange="updateChar('affinity', this.value)" ${isDead ? 'disabled' : ''} class="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-white outline-none cursor-pointer hover:bg-gray-700 transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+<option value="">Nenhuma</option>
+${Object.keys(ELEMENTS).map(k => `<option value="${k}" ${c.affinity===k?'selected':''}>${ELEMENTS[k].name}</option>`).join('')}
+</select>
+</div>
+</div>
+<button onclick="openRitualModal()" ${isDead ? 'disabled' : ''} class="btn-primary bg-purple-700 hover:bg-purple-600 px-5 py-2.5 rounded-lg text-xs font-bold border border-purple-800 uppercase tracking-wide ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-plus mr-2"></i>Novo Ritual</button>
+</div>
+<input type="text" placeholder="Filtrar por nome..." value="${filterTexts.rituals}" oninput="filterTexts.rituals = this.value; switchTab('Rituais')" class="filter-input">
+${viewMode === 'list' ? renderRitualList(c, isDead) : renderRitualGallery(c, isDead)}
+</div>
+`;
+}
+else if (tabName === 'Inventário') {
+html = `
+<div class="animate-fade-in">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 text-center bg-gray-900/60 p-5 rounded-xl border border-gray-800">
+<div class="group cursor-pointer hover:bg-gray-800/50 rounded-lg p-2 transition-all" onclick="${isDead ? '' : `editField('prestige')`}">
+<div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Prestígio</div>
+<div class="font-bold text-white text-lg group-hover:text-${themeColor} transition-colors">${c.prestige}</div>
+</div>
+<div class="group cursor-pointer hover:bg-gray-800/50 rounded-lg p-2 transition-all" onclick="${isDead ? '' : `editField('rank')`}">
+<div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Patente</div>
+<div class="font-bold text-white text-lg group-hover:text-${themeColor} transition-colors">${c.rank || 'N/A'}</div>
+</div>
+<div class="group cursor-pointer">
+<div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Carga</div>
+<div class="font-bold ${c.stats.currentLoad > c.stats.maxLoad ? 'text-red-500 animate-pulse' : 'text-white'} text-lg">${c.stats.currentLoad} / ${c.stats.maxLoad}</div>
+</div>
+<div class="group cursor-pointer hover:bg-gray-800/50 rounded-lg p-2 transition-all" onclick="${isDead ? '' : `editField('credit')`}">
+<div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Crédito</div>
+<div class="font-bold text-white text-lg group-hover:text-${themeColor} transition-colors">${c.credit || 'Baixo'}</div>
+</div>
+</div>
+<div class="flex justify-end mb-6">
+<button onclick="openItemModal()" ${isDead ? 'disabled' : ''} class="btn-primary bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg text-sm border border-gray-600 uppercase font-bold tracking-wide shadow-lg ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-plus mr-2"></i>Adicionar Item</button>
+</div>
+<input type="text" placeholder="Filtrar por nome..." value="${filterTexts.inventory}" oninput="filterTexts.inventory = this.value; switchTab('Inventário')" class="filter-input">
+<div class="space-y-3">
+`;
+const sortedInventory = [...c.inventory].filter(i => filterTexts.inventory === '' || i.name.toLowerCase().includes(filterTexts.inventory.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name));
+sortedInventory.forEach((item, idx) => {
+const realIdx = c.inventory.indexOf(item);
+html += `
+<div class="bg-op-panel p-4 rounded-xl border border-op-border group relative card-hover">
+<div class="flex justify-between items-center cursor-pointer" onclick="toggleAccordion('item-${realIdx}')">
+<div class="flex items-center gap-4">
+<button onclick="toggleEquip(${realIdx})" ${isDead ? 'disabled' : ''} class="w-6 h-6 rounded-lg border ${item.equipped ? 'bg-green-900/50 border-green-700' : 'border-gray-600'} flex items-center justify-center transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+${item.equipped ? '<i class="fa-solid fa-check text-[10px] text-green-400"></i>' : ''}
+</button>
+<div>
+<div class="font-bold text-gray-200 flex items-center gap-3">
+${item.name}
+<span class="text-[10px] bg-gray-800 px-2 py-1 rounded uppercase tracking-wider text-gray-400">${item.type}</span>
+${item.category !== '0' ? `<span class="text-[10px] bg-gray-800 px-2 py-1 rounded uppercase tracking-wider text-gray-400">Cat. ${item.category}</span>` : ''}
+</div>
+<div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-box mr-1"></i>Espaço: ${item.space}</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button onclick="openItemModal(null, ${realIdx})" ${isDead ? 'disabled' : ''} class="text-gray-600 hover:text-white opacity-0 group-hover:opacity-100 transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-pen"></i></button>
+<button onclick="deleteItem(${realIdx})" ${isDead ? 'disabled' : ''} class="text-gray-600 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all hover:scale-110 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-trash"></i></button>
+<i class="fa-solid fa-chevron-down text-gray-600 accordion-icon"></i>
+</div>
+</div>
+<div id="item-${realIdx}" class="accordion-content">
+<div class="mt-4 pt-4 border-t border-gray-800 text-sm text-gray-400 bg-black/20 p-4 rounded-lg">
+${item.description || 'Sem descrição.'}
+${item.improvements ? `<div class="mt-3 text-xs text-blue-400 bg-blue-900/20 px-3 py-2 rounded-lg inline-block"><i class="fa-solid fa-wrench mr-1"></i>Melhorias: ${item.improvements}</div>` : ''}
+${item.maledictions ? `<div class="mt-3 text-xs text-red-400 bg-red-900/20 px-3 py-2 rounded-lg inline-block"><i class="fa-solid fa-skull mr-1"></i>Maldições: ${item.maledictions}</div>` : ''}
+</div>
+</div>
+</div>
+`;
+});
+html += `</div></div>`;
+}
+else if (tabName === 'Descrição') {
+html = `
+<div class="space-y-6 max-w-3xl animate-fade-in">
+${['personality', 'appearance', 'bio', 'defects'].map(field => `
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<label class="block text-xs text-gray-500 uppercase mb-3 font-bold tracking-wider flex items-center">
+<i class="fa-solid ${field === 'bio' ? 'fa-book' : field === 'defects' ? 'fa-triangle-exclamation' : field === 'personality' ? 'fa-user' : 'fa-eye'} mr-2 text-${themeColor}"></i>
+${field === 'bio' ? 'Biografia' : field === 'defects' ? 'Defeitos' : field === 'personality' ? 'Personalidade' : 'Aparência'}
+</label>
+<textarea class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-4 text-gray-300 focus:border-${themeColor} focus:outline-none min-h-[120px] input-glow transition-all resize-y ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" onchange="updateChar('${field}', this.value)" ${isDead ? 'disabled' : ''}>${c[field] || ''}</textarea>
+</div>
+`).join('')}
+</div>
+`;
+}
+else if (tabName === 'Missão') {
+html = `
+<div class="animate-fade-in space-y-6">
+<div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+<label class="block text-xs text-gray-500 uppercase mb-3 font-bold tracking-wider flex items-center">
+<i class="fa-solid fa-flag mr-2 text-${themeColor}"></i>Nome da Missão
+</label>
+<input type="text" value="${c.mission?.name || ''}" onchange="updateMission('name', this.value)" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-4 text-white text-lg focus:border-${themeColor} focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" placeholder="Digite o nome da missão atual...">
+</div>
+<div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+<label class="block text-xs text-gray-500 uppercase mb-3 font-bold tracking-wider flex items-center">
+<i class="fa-solid fa-note-sticky mr-2 text-${themeColor}"></i>Notas da Missão
+</label>
+<textarea value="${c.mission?.notes || ''}" onchange="updateMission('notes', this.value)" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-4 text-gray-300 focus:border-${themeColor} focus:outline-none input-glow transition-all min-h-[300px] resize-y ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" placeholder="Anote informações importantes sobre a missão, objetivos, pistas, NPCs, etc...">${c.mission?.notes || ''}</textarea>
+</div>
+</div>
+`;
+}
+else if (tabName === 'Configurações') {
+html = `
+<div class="space-y-6 max-w-3xl animate-fade-in">
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-quote-right mr-2 text-${themeColor}"></i>Frase de Destaque</h3>
+<textarea class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-4 text-gray-300 focus:border-${themeColor} focus:outline-none min-h-[100px] input-glow transition-all resize-y ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" onchange="updateSettings('featuredPhrase', this.value)" ${isDead ? 'disabled' : ''} placeholder="Digite uma frase para aparecer em destaque na ficha...">${c.settings?.featuredPhrase || ''}</textarea>
+<p class="text-xs text-gray-500 mt-2">Esta frase aparecerá em destaque no topo da ficha.</p>
+</div>
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-link mr-2 text-${themeColor}"></i>Link da Wiki</h3>
+<input type="url" class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-4 text-gray-300 focus:border-${themeColor} focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" onchange="updateSettings('wikiUrl', this.value)" ${isDead ? 'disabled' : ''} value="${c.settings?.wikiUrl || ''}" placeholder="https://wiki.exemplo.com/personagem">
+<p class="text-xs text-gray-500 mt-2">Link para página externa sobre este personagem.</p>
+</div>
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-image mr-2 text-${themeColor}"></i>Banner da Ficha</h3>
+<input type="text" class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-4 text-gray-300 focus:border-${themeColor} focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" onchange="updateChar('banner', this.value)" ${isDead ? 'disabled' : ''} value="${c.banner || ''}" placeholder="URL da imagem do banner">
+<p class="text-xs text-gray-500 mt-2">URL de uma imagem para usar como banner no topo da ficha.</p>
+</div>
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-palette mr-2 text-${themeColor}"></i>Fundo da Ficha</h3>
+<select onchange="updateSettings('bgType', this.value)" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-3 text-white focus:border-${themeColor} focus:outline-none input-glow transition-all cursor-pointer ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+${BG_OPTIONS.map(bg => `<option value="${bg.value}" ${c.settings?.bgType === bg.value ? 'selected' : ''}>${bg.name}</option>`).join('')}
+</select>
+${c.settings?.bgType === 'custom' ? `
+<input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white mt-3 focus:border-${themeColor} focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" onchange="updateSettings('bgCustom', this.value)" ${isDead ? 'disabled' : ''} value="${c.settings?.bgCustom || ''}" placeholder="URL da imagem de fundo personalizada">
+` : ''}
+<p class="text-xs text-gray-500 mt-2">Escolha o tema de fundo para esta ficha.</p>
+</div>
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-list mr-2 text-${themeColor}"></i>Visualização de Rituais</h3>
+<div class="flex gap-4">
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="radio" name="ritualView" value="list" onchange="updateSettings('ritualViewMode', 'list')" ${c.settings?.ritualViewMode === 'list' || !c.settings?.ritualViewMode ? 'checked' : ''} ${isDead ? 'disabled' : ''} class="w-5 h-5 rounded bg-gray-800 border-gray-600 text-${themeColor} focus:ring-${themeColor}">
+<span class="text-gray-300">Modo Lista</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="radio" name="ritualView" value="gallery" onchange="updateSettings('ritualViewMode', 'gallery')" ${c.settings?.ritualViewMode === 'gallery' ? 'checked' : ''} ${isDead ? 'disabled' : ''} class="w-5 h-5 rounded bg-gray-800 border-gray-600 text-${themeColor} focus:ring-${themeColor}">
+<span class="text-gray-300">Modo Galeria</span>
+</label>
+</div>
+<p class="text-xs text-gray-500 mt-2">Escolha como os rituais serão exibidos na aba de Rituais.</p>
+</div>
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-sliders mr-2 text-${themeColor}"></i>Barras de Status</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm text-gray-300">Usar PD (Pontos de Determinação)</p>
+<p class="text-xs text-gray-500">Substitui PE e SAN por uma única barra de Determinação</p>
+</div>
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" onchange="toggleBarSetting('usePD')" ${c.settings?.usePD ? 'checked' : ''} ${isDead ? 'disabled' : ''} class="w-5 h-5 rounded bg-gray-800 border-gray-600 text-op-accent focus:ring-op-accent">
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm text-gray-300">Habilitar PP (Pontos de Possessão)</p>
+<p class="text-xs text-gray-500">Cor baseada na afinidade, ou cinza se não tiver</p>
+</div>
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" onchange="toggleBarSetting('usePP')" ${c.settings?.usePP ? 'checked' : ''} ${isDead ? 'disabled' : ''} class="w-5 h-5 rounded bg-gray-800 border-gray-600 text-op-accent focus:ring-op-accent">
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm text-gray-300">Habilitar PS (Pontos de Sangue)</p>
+<p class="text-xs text-gray-500">Barra vermelha com efeito de mancha de sangue</p>
+</div>
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" onchange="toggleBarSetting('usePS')" ${c.settings?.usePS ? 'checked' : ''} ${isDead ? 'disabled' : ''} class="w-5 h-5 rounded bg-gray-800 border-gray-600 text-op-accent focus:ring-op-accent">
+</label>
+</div>
+</div>
+</div>
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-file-export mr-2 text-${themeColor}"></i>Importar / Exportar Ficha</h3>
+<div class="flex gap-3">
+<button onclick="exportCurrentCharacter()" ${isDead ? 'disabled' : ''} class="flex-1 btn-primary bg-gray-700 hover:bg-gray-600 text-white px-4 py-3 rounded-lg text-sm font-bold uppercase tracking-wider transition ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+<i class="fa-solid fa-download mr-2"></i>Exportar JSON
+</button>
+<label class="flex-1 btn-primary bg-gray-700 hover:bg-gray-600 text-white px-4 py-3 rounded-lg text-sm font-bold uppercase tracking-wider transition cursor-pointer ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+<i class="fa-solid fa-upload mr-2"></i>Importar JSON
+<input type="file" accept=".json" onchange="importCurrentCharacter(this)" class="hidden" ${isDead ? 'disabled' : ''}>
+</label>
+</div>
+<p class="text-xs text-gray-500 mt-2">Exporte ou importe esta ficha como arquivo JSON.</p>
+</div>
+<div class="bg-gray-900/50 rounded-xl p-5 border border-gray-800">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-skull mr-2 text-red-500"></i>Status do Personagem</h3>
+<div class="flex items-center gap-4">
+<button onclick="toggleDeadStatus()" class="btn-primary ${isDead ? 'bg-green-700 hover:bg-green-600' : 'bg-red-700 hover:bg-red-600'} text-white px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide transition shadow-lg">
+<i class="fa-solid ${isDead ? 'fa-rotate-left mr-2' : 'fa-skull mr-2'}"></i>${isDead ? 'Ressuscitar' : 'Marcar como Morto'}
+</button>
+</div>
+<p class="text-xs text-gray-500 mt-2">Alterne entre vivo e morto. É necessário confirmar com senha.</p>
+</div>
+</div>
+`;
+}
+contentDiv.innerHTML = html;
+}
+function renderRitualList(c, isDead) {
+const sortedRituals = [...c.rituals].filter(r => filterTexts.rituals === '' || r.name.toLowerCase().includes(filterTexts.rituals.toLowerCase())).sort((a, b) => {
+if (a.circle !== b.circle) return a.circle - b.circle;
+if (a.element !== b.element) return a.element.localeCompare(b.element);
+return a.name.localeCompare(b.name);
+});
+let html = '<div class="space-y-3">';
+sortedRituals.forEach((r, idx) => {
+const realIdx = c.rituals.indexOf(r);
+const el = ELEMENTS[r.element];
+let descHtml = r.description.replace(/(Discente[^]*?)(?=Verdadeiro|$)/gis, '<div class="ritual-section ' + el.class + '"><span class="ritual-label"><i class="fa-solid fa-flask mr-1"></i>Discente</span>$1</div>');
+descHtml = descHtml.replace(/(Verdadeiro[^]*?)(?=$)/gis, '<div class="ritual-section ' + el.class + '"><span class="ritual-label"><i class="fa-solid fa-eye mr-1"></i>Verdadeiro</span>$1</div>');
+html += `
+<div class="ritual-list-item group">
+<div class="${el.bg} px-5 py-4 flex justify-between items-center border-b ${el.border} cursor-pointer backdrop-blur-sm" onclick="toggleAccordion('ritual-${realIdx}')">
+<div class="flex items-center gap-4">
+<span class="font-serif text-lg text-white tracking-wider">${r.name}</span>
+<span class="text-xs bg-black/50 px-3 py-1.5 rounded-lg uppercase opacity-80 ${el.class} backdrop-blur-sm"><i class="fa-solid ${el.icon} mr-1"></i>${el.name} ${r.circle}º</span>
+${r.level ? `<span class="text-[10px] bg-${el.color}/30 text-${el.color} px-2 py-1 rounded tracking-wider">NVL ${r.level}</span>` : ''}
+</div>
+<div class="flex items-center gap-3">
+<div class="ritual-actions">
+<button onclick="openRitualModal(${realIdx}); event.stopPropagation();" ${isDead ? 'disabled' : ''} class="ritual-action-btn" title="Editar"><i class="fa-solid fa-pen"></i></button>
+<button onclick="deleteRitual(${realIdx}); event.stopPropagation();" ${isDead ? 'disabled' : ''} class="ritual-action-btn" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+</div>
+<i class="fa-solid fa-chevron-down text-gray-400 accordion-icon"></i>
+</div>
+</div>
+<div id="ritual-${realIdx}" class="accordion-content">
+<div class="p-5 bg-gray-900">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs text-gray-400 mb-5 font-mono bg-black/30 p-4 rounded-lg">
+${r.execution ? `<div><span class="text-gray-600">Exec:</span> <span class="text-white">${r.execution}</span></div>` : ''}
+${r.range ? `<div><span class="text-gray-600">Alcance:</span> <span class="text-white">${r.range}</span></div>` : ''}
+${r.target ? `<div><span class="text-gray-600">Alvo:</span> <span class="text-white">${r.target}</span></div>` : ''}
+${r.resistance ? `<div class="col-span-2"><span class="text-gray-600 font-bold">Res:</span> <span class="text-white text-lg">${r.resistance}</span></div>` : ''}
+${r.duration ? `<div><span class="text-gray-600">Dur:</span> <span class="text-white">${r.duration}</span></div>` : ''}
+</div>
+<div class="text-sm text-gray-300 whitespace-pre-line font-light leading-relaxed border-l-4 ${el.class} pl-4 bg-black/20 p-4 rounded-r-lg">
+${descHtml}
+</div>
+${r.source ? `<div class="source-tag mt-4"><i class="fa-solid fa-book mr-1"></i>Fonte: ${r.source}</div>` : ''}
+</div>
+</div>
+</div>
+`;
+});
+html += '</div>';
+return html;
+}
+function renderRitualGallery(c, isDead) {
+const sortedRituals = [...c.rituals].filter(r => filterTexts.rituals === '' || r.name.toLowerCase().includes(filterTexts.rituals.toLowerCase())).sort((a, b) => {
+if (a.circle !== b.circle) return a.circle - b.circle;
+if (a.element !== b.element) return a.element.localeCompare(b.element);
+return a.name.localeCompare(b.name);
+});
+let html = '<div class="ritual-gallery">';
+sortedRituals.forEach((r, idx) => {
+const realIdx = c.rituals.indexOf(r);
+const el = ELEMENTS[r.element];
+let descHtml = r.description.replace(/(Discente[^]*?)(?=Verdadeiro|$)/gis, '<div class="ritual-section ' + el.class + '"><span class="ritual-label"><i class="fa-solid fa-flask mr-1"></i>Discente</span>$1</div>');
+descHtml = descHtml.replace(/(Verdadeiro[^]*?)(?=$)/gis, '<div class="ritual-section ' + el.class + '"><span class="ritual-label"><i class="fa-solid fa-eye mr-1"></i>Verdadeiro</span>$1</div>');
+html += `
+<div class="ritual-card group relative">
+<button onclick="openRitualModal(${realIdx}); event.stopPropagation();" ${isDead ? 'disabled' : ''} class="absolute top-3 right-12 text-gray-600 hover:text-white opacity-0 group-hover:opacity-100 transition-all hover:scale-110 z-10 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-pen"></i></button>
+<button onclick="deleteRitual(${realIdx}); event.stopPropagation();" ${isDead ? 'disabled' : ''} class="absolute top-3 right-3 text-gray-600 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all hover:scale-110 z-10 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"><i class="fa-solid fa-trash"></i></button>
+<div class="${el.bg} px-5 py-4 flex justify-between items-center border-b ${el.border} cursor-pointer backdrop-blur-sm" onclick="toggleAccordion('ritual-${realIdx}')">
+<div class="flex items-center gap-4">
+<span class="font-serif text-lg text-white tracking-wider">${r.name}</span>
+<span class="text-xs bg-black/50 px-3 py-1.5 rounded-lg uppercase opacity-80 ${el.class} backdrop-blur-sm"><i class="fa-solid ${el.icon} mr-1"></i>${el.name} ${r.circle}º</span>
+${r.level ? `<span class="text-[10px] bg-${el.color}/30 text-${el.color} px-2 py-1 rounded tracking-wider">NVL ${r.level}</span>` : ''}
+</div>
+<i class="fa-solid fa-chevron-down text-gray-400 accordion-icon"></i>
+</div>
+<div id="ritual-${realIdx}" class="accordion-content">
+<div class="p-5 bg-gray-900">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs text-gray-400 mb-5 font-mono bg-black/30 p-4 rounded-lg">
+${r.execution ? `<div><span class="text-gray-600">Exec:</span> <span class="text-white">${r.execution}</span></div>` : ''}
+${r.range ? `<div><span class="text-gray-600">Alcance:</span> <span class="text-white">${r.range}</span></div>` : ''}
+${r.target ? `<div><span class="text-gray-600">Alvo:</span> <span class="text-white">${r.target}</span></div>` : ''}
+${r.resistance ? `<div class="col-span-2"><span class="text-gray-600 font-bold">Res:</span> <span class="text-white text-lg">${r.resistance}</span></div>` : ''}
+${r.duration ? `<div><span class="text-gray-600">Dur:</span> <span class="text-white">${r.duration}</span></div>` : ''}
+</div>
+<div class="text-sm text-gray-300 whitespace-pre-line font-light leading-relaxed border-l-4 ${el.class} pl-4 bg-black/20 p-4 rounded-r-lg">
+${descHtml}
+</div>
+${r.source ? `<div class="source-tag mt-4"><i class="fa-solid fa-book mr-1"></i>Fonte: ${r.source}</div>` : ''}
+</div>
+</div>
+</div>
+`;
+});
+html += '</div>';
+return html;
+}
+function toggleBarSetting(setting) {
+if(!currentChar) return;
+if(!currentChar.settings) currentChar.settings = {};
+currentChar.settings[setting] = !currentChar.settings[setting];
+renderSheet();
+}
+function toggleDeadStatus() {
+const password = prompt("Digite a senha para alterar o status (vivo/morto):");
+if(password === "cavalo") {
+if(!currentChar.settings) currentChar.settings = {};
+currentChar.settings.dead = !currentChar.settings.dead;
+renderSheet();
+showToast(currentChar.settings.dead ? 'Personagem marcado como MORTO' : 'Personagem RESSUSCITADO');
+} else if(password !== null) {
+showToast('Senha incorreta!');
+}
+}
+function createNewCharacter() {
+const newChar = {
+id: Date.now().toString(),
+name: 'Novo Agente',
+player: 'Jogador',
+campaign: '',
+image: '',
+banner: '',
+origin: 'Iniciado',
+class: 'Combatente',
+path: 'Nenhuma',
+level: 1,
+nex: 0,
+attributes: { FOR: 1, AGI: 1, INT: 1, VIG: 1, PRE: 1 },
+stats: {
+maxHP: 20, currentHP: 20,
+maxPE: 10, currentPE: 10,
+maxSAN: 10, currentSAN: 10,
+defense: 10, block: 10, dodge: 10,
+displacement: 9, maxLoad: 5, currentLoad: 0,
+dtRitual: 10
+},
+statFormulas: {},
+skills: {},
+skillBonuses: {},
+bonuses: {},
+characteristics: [],
+rituals: [],
+inventory: [],
+affinity: null,
+prestige: 0, rank: 'N/A', credit: 'Baixo',
+personality: '', appearance: '', bio: '', defects: '',
+mission: { name: '', notes: '' },
+settings: { dead: false, featuredPhrase: '', wikiUrl: '', usePD: false, usePP: false, usePS: false, maxPD: 10, currentPD: 10, maxPP: 10, currentPP: 10, maxPS: 10, currentPS: 10, ritualViewMode: 'list', bgType: 'default', bgCustom: '' },
+lastUpdated: Date.now()
+};
+characters.push(newChar);
+saveCharacters();
+loadCharacter(newChar.id);
+showToast('Nova ficha criada com sucesso!');
+}
+function deleteCharacter(id) {
+if(confirm('Confirmar exclusão permanente? Esta ação não pode ser desfeita.')) {
+characters = characters.filter(c => c.id !== id);
+saveCharacters();
+showDashboard();
+showToast('Personagem excluído!');
+}
+}
+function exportCharacter(id) {
+const c = characters.find(ch => ch.id === id);
+const json = JSON.stringify(c);
+const encoded = btoa(json);
+const url = window.location.origin + window.location.pathname + '#' + encoded;
+navigator.clipboard.writeText(url).then(() => showToast('Link copiado para a área de transferência!'));
+}
+function exportCurrentCharacter() {
+if(!currentChar) return;
+const json = JSON.stringify(currentChar, null, 2);
+const blob = new Blob([json], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `${currentChar.name.replace(/[^a-z0-9]/gi, '_')}_ficha.json`;
+a.click();
+URL.revokeObjectURL(url);
+showToast('Ficha exportada com sucesso!');
+}
+function importCurrentCharacter(input) {
+const file = input.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (e) => {
+try {
+const imported = JSON.parse(e.target.result);
+if(!currentCharId) {
+imported.id = Date.now().toString();
+imported.lastUpdated = Date.now();
+characters.push(imported);
+saveCharacters();
+loadCharacter(imported.id);
+} else {
+imported.id = currentCharId;
+imported.lastUpdated = Date.now();
+const idx = characters.findIndex(c => c.id === currentCharId);
+if(idx !== -1) {
+characters[idx] = imported;
+currentChar = JSON.parse(JSON.stringify(imported));
+saveCharacters();
+renderSheet();
+}
+}
+showToast('Ficha importada com sucesso!');
+} catch (err) {
+showToast('Erro ao importar arquivo!');
+console.error(err);
+}
+};
+reader.readAsText(file);
+input.value = '';
+}
+function exportAllCharacters() {
+const json = JSON.stringify(characters);
+const blob = new Blob([json], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `fichas_extermínio_${new Date().toISOString().split('T')[0]}.json`;
+a.click();
+URL.revokeObjectURL(url);
+showToast('Todas as fichas exportadas!');
+}
+function importCharacters(input) {
+const file = input.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (e) => {
+try {
+const imported = JSON.parse(e.target.result);
+if (Array.isArray(imported)) {
+imported.forEach(char => {
+char.id = Date.now().toString() + Math.random().toString(36).substr(2, 9);
+char.lastUpdated = Date.now();
+characters.push(char);
+});
+showToast(`${imported.length} ficha(s) importada(s)!`);
+} else {
+imported.id = Date.now().toString();
+imported.lastUpdated = Date.now();
+characters.push(imported);
+showToast('Ficha importada com sucesso!');
+}
+saveCharacters();
+showDashboard();
+} catch (err) {
+showToast('Erro ao importar arquivo!');
+console.error(err);
+}
+};
+reader.readAsText(file);
+input.value = '';
+}
+function saveCharacter() {
+if(!currentCharId || !currentChar) {
+showToast('Erro: Nenhuma ficha carregada');
+return;
+}
+const idx = characters.findIndex(c => c.id === currentCharId);
+if(idx === -1) {
+showToast('Erro: Ficha não encontrada');
+return;
+}
+currentChar.lastUpdated = Date.now();
+characters[idx] = currentChar;
+saveCharacters();
+showToast('Ficha salva com sucesso!');
+}
+function updateChar(field, value) {
+if(currentChar) {
+currentChar[field] = value;
+currentChar.lastUpdated = Date.now();
+}
+}
+function updateSettings(field, value) {
+if(currentChar) {
+if(!currentChar.settings) currentChar.settings = {};
+currentChar.settings[field] = value;
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+}
+function updateMission(field, value) {
+if(currentChar) {
+if(!currentChar.mission) currentChar.mission = { name: '', notes: '' };
+currentChar.mission[field] = value;
+currentChar.lastUpdated = Date.now();
+}
+}
+function updateSkillTraining(name, value) {
+if(currentChar) {
+currentChar.skills[name] = parseInt(value);
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+}
+function updateSkillBonus(name, value) {
+if(!currentChar) return;
+if(!currentChar.skillBonuses) currentChar.skillBonuses = {};
+currentChar.skillBonuses[name] = parseInt(value) || 0;
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+function editAttribute(attr) {
+if(!currentChar) return;
+const val = prompt(`Editar atributo ${attr}:`, currentChar.attributes[attr]);
+if(val !== null && !isNaN(val)) {
+currentChar.attributes[attr] = parseInt(val);
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+}
+function modStat(type, amount) {
+if(!currentChar) return;
+let key;
+if(type === 'hp') key = 'currentHP';
+else if(type === 'pe') key = 'currentPE';
+else if(type === 'san') key = 'currentSAN';
+else if(type === 'pd') key = 'currentPD';
+else if(type === 'pp') key = 'currentPP';
+else if(type === 'ps') key = 'currentPS';
+else return;
+if(type === 'pd' || type === 'pp' || type === 'ps') {
+currentChar.settings[key] += amount;
+if(currentChar.settings[key] < 0) currentChar.settings[key] = 0;
+} else {
+currentChar.stats[key] += amount;
+if(currentChar.stats[key] < 0) currentChar.stats[key] = 0;
+}
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+function modLevel(amount) {
+if(!currentChar) return;
+currentChar.level += amount;
+if(currentChar.level < 1) currentChar.level = 1;
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+function modNex(amount) {
+if(!currentChar) return;
+currentChar.nex += amount;
+if(currentChar.nex < 0) currentChar.nex = 0;
+if(currentChar.nex >= 100) {
+currentChar.nex = 0;
+modLevel(1);
+showToast('NEX zerado! Nível aumentado.');
+}
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+function editField(field) {
+if(!currentChar) return;
+const val = prompt(`Editar ${field}:`, currentChar[field]);
+if(val !== null) {
+currentChar[field] = val;
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+}
+function toggleAccordion(id) {
+const el = document.getElementById(id);
+if(el) {
+const parent = el.parentElement;
+parent.classList.toggle('accordion-open');
+}
+}
+function toggleEquip(idx) {
+if(!currentChar) return;
+const item = currentChar.inventory[idx];
+item.equipped = !item.equipped;
+if(item.type === 'Arma') {
+currentChar.inventory.forEach((i, iIdx) => {
+if(iIdx !== idx && i.type === 'Arma') i.equipped = false;
+});
+}
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+function openModal(htmlContent) {
+const container = document.getElementById('modal-container');
+container.innerHTML = `
+<div class="bg-op-panel border border-op-border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-scale-in relative modal-backdrop">
+<button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white z-20 transition-all hover:scale-110 bg-gray-800/50 rounded-full w-10 h-10 flex items-center justify-center"><i class="fa-solid fa-times"></i></button>
+<div class="p-8 max-h-[80vh] overflow-y-auto">
+${htmlContent}
+</div>
+</div>
+`;
+container.classList.remove('hidden');
+}
+function closeModal() {
+document.getElementById('modal-container').classList.add('hidden');
+}
+function openBonusModal(type) {
+if(!currentChar) return;
+const isDead = currentChar.settings?.dead || false;
+let title = '';
+let fields = [];
+if(type === 'hp') {
+title = 'Pontos de Vida';
+fields = [
+{ key: 'maxHP', label: 'PV Máximo', value: currentChar.stats.maxHP, formula: currentChar.statFormulas?.maxHP || '' },
+{ key: 'currentHP', label: 'PV Atual', value: currentChar.stats.currentHP }
+];
+} else if(type === 'pe') {
+title = 'Pontos de Esforço';
+fields = [
+{ key: 'maxPE', label: 'PE Máximo', value: currentChar.stats.maxPE, formula: currentChar.statFormulas?.maxPE || '' },
+{ key: 'currentPE', label: 'PE Atual', value: currentChar.stats.currentPE }
+];
+} else if(type === 'san') {
+title = 'Pontos de Sanidade';
+fields = [
+{ key: 'maxSAN', label: 'SAN Máximo', value: currentChar.stats.maxSAN, formula: currentChar.statFormulas?.maxSAN || '' },
+{ key: 'currentSAN', label: 'SAN Atual', value: currentChar.stats.currentSAN }
+];
+} else if(type === 'pd') {
+title = 'Pontos de Determinação';
+fields = [
+{ key: 'maxPD', label: 'PD Máximo', value: currentChar.settings.maxPD },
+{ key: 'currentPD', label: 'PD Atual', value: currentChar.settings.currentPD }
+];
+} else if(type === 'pp') {
+title = 'Pontos de Possessão';
+fields = [
+{ key: 'maxPP', label: 'PP Máximo', value: currentChar.settings.maxPP },
+{ key: 'currentPP', label: 'PP Atual', value: currentChar.settings.currentPP }
+];
+} else if(type === 'ps') {
+title = 'Pontos de Sangue';
+fields = [
+{ key: 'maxPS', label: 'PS Máximo', value: currentChar.settings.maxPS },
+{ key: 'currentPS', label: 'PS Atual', value: currentChar.settings.currentPS }
+];
+} else if(type === 'defense') {
+title = 'Defesa';
+fields = [{ key: 'defense', label: 'Valor', value: currentChar.stats.defense }];
+} else if(type === 'block') {
+title = 'Bloqueio';
+fields = [{ key: 'block', label: 'Valor', value: currentChar.stats.block }];
+} else if(type === 'dodge') {
+title = 'Esquiva';
+fields = [{ key: 'dodge', label: 'Valor', value: currentChar.stats.dodge }];
+} else if(type === 'displacement') {
+title = 'Deslocamento';
+fields = [{ key: 'displacement', label: 'Valor (m)', value: currentChar.stats.displacement }];
+} else if(type === 'load') {
+title = 'Carga';
+fields = [
+{ key: 'maxLoad', label: 'Carga Máxima', value: currentChar.stats.maxLoad },
+{ key: 'currentLoad', label: 'Carga Atual', value: currentChar.stats.currentLoad }
+];
+} else if(type === 'dtRitual') {
+title = 'DT de Ritual';
+fields = [{ key: 'dtRitual', label: 'Valor', value: currentChar.stats.dtRitual }];
+}
+let html = `<h3 class="font-serif text-2xl mb-6 text-white text-glow">${title}</h3>`;
+html += `<div class="space-y-5">`;
+fields.forEach((f, idx) => {
+html += `
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">${f.label}</label>
+<input type="number" id="stat-val-${idx}" value="${f.value}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white text-lg focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+${f.formula !== undefined ? `
+<input type="text" id="stat-formula-${idx}" value="${f.formula}" ${isDead ? 'disabled' : ''} placeholder="Ex: 20 + 10 + 2" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-2 text-white text-sm mt-2 focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" placeholder="Fórmula (opcional)">
+` : ''}
+</div>
+`;
+});
+html += `</div>`;
+html += `<button onclick="saveStatValues('${type}', ${fields.length})" ${isDead ? 'disabled' : ''} class="w-full btn-primary bg-op-accent hover:bg-red-600 text-white font-bold py-3 rounded-lg mt-6 shadow-lg shadow-red-900/30 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">Salvar Alterações</button>`;
+openModal(html);
+}
+function saveStatValues(type, count) {
+if(!currentChar) return;
+for(let i = 0; i < count; i++) {
+const val = parseInt(document.getElementById(`stat-val-${i}`).value) || 0;
+const formulaInput = document.getElementById(`stat-formula-${i}`);
+let field, isSettings = false;
+if(type === 'hp') { field = i === 0 ? 'maxHP' : 'currentHP'; }
+else if(type === 'pe') { field = i === 0 ? 'maxPE' : 'currentPE'; }
+else if(type === 'san') { field = i === 0 ? 'maxSAN' : 'currentSAN'; }
+else if(type === 'pd') { field = i === 0 ? 'maxPD' : 'currentPD'; isSettings = true; }
+else if(type === 'pp') { field = i === 0 ? 'maxPP' : 'currentPP'; isSettings = true; }
+else if(type === 'ps') { field = i === 0 ? 'maxPS' : 'currentPS'; isSettings = true; }
+else if(type === 'load') { field = i === 0 ? 'maxLoad' : 'currentLoad'; }
+else { field = type; }
+if(isSettings) {
+currentChar.settings[field] = val;
+} else {
+currentChar.stats[field] = val;
+}
+if (formulaInput) {
+const formula = formulaInput.value;
+let formulaField = null;
+if(type === 'hp' && i === 0) formulaField = 'maxHP';
+else if(type === 'pe' && i === 0) formulaField = 'maxPE';
+else if(type === 'san' && i === 0) formulaField = 'maxSAN';
+if (formulaField) {
+if (!currentChar.statFormulas) currentChar.statFormulas = {};
+currentChar.statFormulas[formulaField] = formula;
+if (formula.trim() !== '') {
+currentChar.stats[formulaField] = evaluateFormula(formula, val);
+}
+}
+}
+}
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function openSkillBonusModal(skillName) {
+if(!currentChar) return;
+const isDead = currentChar.settings?.dead || false;
+const currentBonus = currentChar.skillBonuses[skillName] || 0;
+let html = `<h3 class="font-serif text-2xl mb-6 text-white">Bônus em ${skillName}</h3>`;
+html += `
+<div class="mb-6">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Bônus Total</label>
+<input type="number" id="skill-bonus-val" value="${currentBonus}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white text-lg focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<button onclick="saveSkillBonus('${skillName}')" ${isDead ? 'disabled' : ''} class="w-full btn-primary bg-op-accent hover:bg-red-600 text-white font-bold py-3 rounded-lg shadow-lg shadow-red-900/30 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">Salvar</button>
+`;
+openModal(html);
+}
+function saveSkillBonus(skillName) {
+if(!currentChar) return;
+const val = parseInt(document.getElementById('skill-bonus-val').value) || 0;
+currentChar.skillBonuses[skillName] = val;
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function openCharModal(type, subtype, editIdx = null) {
+if(!currentChar) return;
+const isDead = currentChar.settings?.dead || false;
+const char = editIdx !== null ? currentChar.characteristics[editIdx] : null;
+const html = `
+<form onsubmit="${editIdx !== null ? `editCharacteristicSubmit(${editIdx})` : 'addCharacteristic(event, \'' + type + '\', \'' + subtype + '\')'}">
+<div class="mb-5">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Nome</label>
+<input type="text" name="name" value="${char?char.name:''}" required ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div class="mb-5">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Descrição / Efeito</label>
+<textarea name="description" required ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" rows="4">${char?char.description:''}</textarea>
+</div>
+<div class="mb-5">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Fonte</label>
+<input type="text" name="source" value="${char?char.source:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" placeholder="Ex: OPRPG, p. 123">
+</div>
+<div class="mb-5">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Bônus de Perícia (Opcional)</label>
+<input type="text" name="skillBonus" value="${char?char.skillBonus:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" placeholder="Ex: Luta:5">
+</div>
+<button type="submit" ${isDead ? 'disabled' : ''} class="w-full btn-primary bg-op-accent hover:bg-red-600 text-white font-bold py-3 rounded-lg transition-all shadow-lg shadow-red-900/30 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">${editIdx !== null ? 'Salvar Alterações' : 'Adicionar ' + type}</button>
+</form>
+`;
+openModal(html);
+}
+function addCharacteristic(e, type, subtype) {
+e.preventDefault();
+if(!currentChar) return;
+const form = e.target;
+currentChar.characteristics.push({
+type: type,
+subtype: subtype,
+name: form.name.value,
+description: form.description.value,
+source: form.source.value,
+skillBonus: form.skillBonus.value
+});
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function editCharacteristicSubmit(idx) {
+if(!currentChar) return;
+const form = event.target;
+currentChar.characteristics[idx] = {
+...currentChar.characteristics[idx],
+name: form.name.value,
+description: form.description.value,
+source: form.source.value,
+skillBonus: form.skillBonus.value
+};
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function deleteCharacteristic(idx) {
+if(!currentChar) return;
+if(confirm('Remover esta característica?')) {
+currentChar.characteristics.splice(idx, 1);
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+}
+function openRitualModal(editIdx = null) {
+if(!currentChar) return;
+const isDead = currentChar.settings?.dead || false;
+const r = editIdx !== null ? currentChar.rituals[editIdx] : null;
+const options = Object.keys(ELEMENTS).map(k => `<option value="${k}" ${r && r.element===k?'selected':''}>${ELEMENTS[k].name}</option>`).join('');
+const html = `
+<form onsubmit="${editIdx !== null ? `editRitualSubmit(${editIdx})` : 'addRitual(event)'}">
+<div class="grid grid-cols-2 gap-4 mb-5">
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Nome</label>
+<input type="text" name="name" value="${r?r.name:''}" required ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Elemento</label>
+<select name="element" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all cursor-pointer ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">${options}</select>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-3 mb-5">
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Círculo</label>
+<input type="number" name="circle" min="1" max="4" value="${r?r.circle:1}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Exec</label>
+<input type="text" name="execution" value="${r?r.execution:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Alcance</label>
+<input type="text" name="range" value="${r?r.range:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Alvo</label>
+<input type="text" name="target" value="${r?r.target:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Res</label>
+<input type="text" name="resistance" value="${r?r.resistance:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+</div>
+<div class="mb-5">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Duração</label>
+<input type="text" name="duration" value="${r?r.duration:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div class="mb-5">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Fonte</label>
+<input type="text" name="source" value="${r?r.source:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" placeholder="Ex: OPRPG, p. 123">
+</div>
+<div class="mb-6">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Descrição</label>
+<textarea name="description" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" rows="6">${r?r.description:''}</textarea>
+<p class="text-[10px] text-gray-500 mt-2"><i class="fa-solid fa-info-circle mr-1"></i>Use "Discente" e "Verdadeiro" no texto para criar seções automáticas.</p>
+</div>
+<button type="submit" ${isDead ? 'disabled' : ''} class="w-full btn-primary bg-purple-700 hover:bg-purple-600 text-white font-bold py-3 rounded-lg transition-all shadow-lg shadow-purple-900/30 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">${editIdx !== null ? 'Salvar Alterações' : 'Adicionar Ritual'}</button>
+</form>
+`;
+openModal(html);
+}
+function addRitual(e) {
+e.preventDefault();
+if(!currentChar) return;
+const form = e.target;
+currentChar.rituals.push({
+name: form.name.value,
+element: form.element.value,
+circle: parseInt(form.circle.value),
+execution: form.execution.value,
+range: form.range.value,
+target: form.target.value,
+duration: form.duration.value,
+resistance: form.resistance.value,
+description: form.description.value,
+source: form.source.value
+});
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function editRitualSubmit(idx) {
+if(!currentChar) return;
+const form = event.target;
+currentChar.rituals[idx] = {
+...currentChar.rituals[idx],
+name: form.name.value,
+element: form.element.value,
+circle: parseInt(form.circle.value),
+execution: form.execution.value,
+range: form.range.value,
+target: form.target.value,
+duration: form.duration.value,
+resistance: form.resistance.value,
+description: form.description.value,
+source: form.source.value
+};
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function deleteRitual(idx) {
+if(!currentChar) return;
+currentChar.rituals.splice(idx, 1);
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+function openItemModal(forceType = null, editIdx = null) {
+if(!currentChar) return;
+const isDead = currentChar.settings?.dead || false;
+const item = editIdx !== null ? currentChar.inventory[editIdx] : null;
+const types = forceType ? [forceType] : ITEM_TYPES;
+const typeOptions = types.map(t => `<option value="${t}" ${item && item.type===t?'selected':''}>${t}</option>`).join('');
+const html = `
+<form onsubmit="${editIdx !== null ? `editItemSubmit(${editIdx})` : 'addItem(event)'}">
+<div class="grid grid-cols-2 gap-4 mb-5">
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Nome</label>
+<input type="text" name="name" value="${item?item.name:''}" required ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Tipo</label>
+<select name="type" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all cursor-pointer ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">${typeOptions}</select>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-5">
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Categoria</label>
+<input type="text" name="category" value="${item?item.category:'0'}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Espaço</label>
+<input type="number" step="0.25" name="space" value="${item?item.space:'1'}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>
+${forceType === 'Arma' || (item && item.type === 'Arma') ? `
+<div>
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Dano</label>
+<input type="text" name="damage" value="${item?item.damage:''}" placeholder="1d6" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">
+</div>` : ''}
+</div>
+${forceType === 'Arma' || (item && item.type === 'Arma') ? `
+<div class="bg-gray-900/50 p-5 rounded-xl border border-gray-800 mb-5">
+<h4 class="text-sm font-bold text-gray-400 mb-4 flex items-center"><i class="fa-solid fa-khanda mr-2 text-op-accent"></i>Atributos da Arma</h4>
+<div class="grid grid-cols-2 gap-4">
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Proficiência</label><input type="text" name="proficiency" value="${item?item.proficiency:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Tipo</label><input type="text" name="subtype" value="${item?item.subtype:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Empunhadura</label><input type="text" name="grip" value="${item?item.grip:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Dano Extra</label><input type="text" name="extraDamage" value="${item?item.extraDamage:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Bônus Dano</label><input type="number" name="bonusDamage" value="${item&&item.bonuses?item.bonuses.damage:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Bônus Ataque</label><input type="number" name="bonusAttack" value="${item&&item.bonuses?item.bonuses.attack:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Crítico</label><input type="text" name="crit" value="${item?item.crit:''}" placeholder="x2" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Multiplicador</label><input type="text" name="multiplier" value="${item?item.multiplier:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Tipo Dano</label><input type="text" name="damageType" value="${item?item.damageType:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div><label class="block text-xs text-gray-500 uppercase mb-2">Alcance</label><input type="text" name="range" value="${item?item.range:''}" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+<div class="col-span-2"><label class="block text-xs text-gray-500 uppercase mb-2">Propriedades</label><input type="text" name="properties" value="${item?item.properties?item.properties.join(', '):'' :''}" placeholder="Ex: Agil, Disparo" ${isDead ? 'disabled' : ''} class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}"></div>
+</div>
+</div>` : ''}
+<div class="mb-5">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Descrição</label>
+<textarea name="description" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" rows="3">${item?item.description:''}</textarea>
+</div>
+<div class="mb-6">
+<label class="block text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">Melhorias / Maldições</label>
+<textarea name="improvements" ${isDead ? 'disabled' : ''} class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-op-accent focus:outline-none input-glow transition-all ${isDead ? 'opacity-50 cursor-not-allowed' : ''}" rows="2">${item?item.improvements:''}</textarea>
+</div>
+<button type="submit" ${isDead ? 'disabled' : ''} class="w-full btn-primary bg-blue-700 hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition-all shadow-lg shadow-blue-900/30 ${isDead ? 'opacity-50 cursor-not-allowed' : ''}">${editIdx !== null ? 'Salvar Alterações' : 'Adicionar Item'}</button>
+</form>
+`;
+openModal(html);
+}
+function addItem(e) {
+e.preventDefault();
+if(!currentChar) return;
+const form = e.target;
+const newItem = {
+name: form.name.value,
+type: form.type.value,
+category: form.category.value,
+space: parseFloat(form.space.value),
+description: form.description.value,
+improvements: form.improvements.value,
+equipped: false,
+bonuses: {}
+};
+if(form.type.value === 'Arma') {
+newItem.damage = form.damage.value;
+newItem.proficiency = form.proficiency.value;
+newItem.subtype = form.subtype.value;
+newItem.grip = form.grip.value;
+newItem.extraDamage = form.extraDamage.value;
+newItem.crit = form.crit.value;
+newItem.multiplier = form.multiplier.value;
+newItem.damageType = form.damageType.value;
+newItem.range = form.range.value;
+newItem.properties = form.properties.value ? form.properties.value.split(',').map(s=>s.trim()) : [];
+const bDmg = parseInt(form.bonusDamage.value);
+const bAtk = parseInt(form.bonusAttack.value);
+if(bDmg || bAtk) {
+newItem.bonuses = { damage: bDmg||0, attack: bAtk||0 };
+}
+}
+currentChar.inventory.push(newItem);
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function editItemSubmit(idx) {
+if(!currentChar) return;
+const form = event.target;
+const updatedItem = {
+...currentChar.inventory[idx],
+name: form.name.value,
+type: form.type.value,
+category: form.category.value,
+space: parseFloat(form.space.value),
+description: form.description.value,
+improvements: form.improvements.value
+};
+if(form.type.value === 'Arma') {
+updatedItem.damage = form.damage.value;
+updatedItem.proficiency = form.proficiency.value;
+updatedItem.subtype = form.subtype.value;
+updatedItem.grip = form.grip.value;
+updatedItem.extraDamage = form.extraDamage.value;
+updatedItem.crit = form.crit.value;
+updatedItem.multiplier = form.multiplier.value;
+updatedItem.damageType = form.damageType.value;
+updatedItem.range = form.range.value;
+updatedItem.properties = form.properties.value ? form.properties.value.split(',').map(s=>s.trim()) : [];
+const bDmg = parseInt(form.bonusDamage.value);
+const bAtk = parseInt(form.bonusAttack.value);
+if(bDmg || bAtk) {
+updatedItem.bonuses = { damage: bDmg||0, attack: bAtk||0 };
+}
+}
+currentChar.inventory[idx] = updatedItem;
+currentChar.lastUpdated = Date.now();
+closeModal();
+renderSheet();
+}
+function deleteItem(idx) {
+if(!currentChar) return;
+if(confirm('Remover este item?')) {
+currentChar.inventory.splice(idx, 1);
+currentChar.lastUpdated = Date.now();
+renderSheet();
+}
+}
+function showToast(msg) {
+const t = document.getElementById('toast');
+document.getElementById('toast-msg').innerText = msg;
+t.classList.remove('translate-y-20', 'opacity-0');
+t.classList.add('toast-animate');
+setTimeout(() => {
+t.classList.add('translate-y-20', 'opacity-0');
+t.classList.remove('toast-animate');
+}, 3500);
+}
+</script>
+</body>
+</html>
+
